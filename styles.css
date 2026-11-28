@@ -140,8 +140,15 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 }
 
 @media (max-width: 1023px) {
-  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
-  .site-header__cta { display: none; }
+  /* Phone/tablet header: logo + language on the left, Donate button + menu on the right */
+  :root { --header-h-top: 80px; --header-h: 64px; }
+  .site-header__inner { gap: 4px; }
+  .site-header__inner > * { flex-shrink: 0; }
+  .site-header .container { padding-inline: 16px; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; margin-left: 0; width: 44px; height: 44px; }
+  .site-header__cta { margin-left: auto; min-height: 40px; padding: 8px 14px; font-size: 0.95rem; border-radius: 999px; }
+  .site-header__cta .btn__icon { width: 16px; height: 16px; margin-right: 6px; }
+  .lang-menu__btn { padding: 0 6px; min-height: 40px; }
   .nav {
     position: absolute; left: 0; right: 0; top: 100%; background: var(--white);
     border-bottom: 1px solid var(--line); display: none;
@@ -149,8 +156,18 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   .nav.is-open { display: block; }
   .nav__list { flex-direction: column; gap: 0; padding: var(--space-1) 20px var(--space-3); }
   .nav__list a { display: block; padding: 14px 0; border-bottom: 1px solid var(--fog); background: none; }
-  .brand img { height: 46px; }
-  .site-header.is-scrolled .brand img { height: 38px; }
+  .brand img { height: 34px; }
+  .site-header.is-scrolled .brand img { height: 30px; }
+}
+/* Narrow phones show only the CC mark (see the <picture> in index.html), a little taller */
+@media (max-width: 499px) {
+  .brand img { height: 36px; }
+  .site-header.is-scrolled .brand img { height: 32px; }
+}
+/* Very small phones: drop the heart so the Donate button still fits */
+@media (max-width: 359px) {
+  .site-header__cta { padding-inline: 12px; }
+  .site-header__cta .btn__icon { display: none; }
 }
 
 /* Video hero: a tall section whose stage stays pinned while scrolling scrubs the footage */
