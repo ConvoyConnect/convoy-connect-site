@@ -291,6 +291,16 @@
   var startLang = saved || browserLang;
   if (startLang === 'nl' || startLang === 'fr') setLang(startLang);
 
+  // ---------- Logo: reload the page from the top ----------
+  // Drops any #section from the address and stops the browser restoring the old scroll position
+  document.querySelector('.site-header .brand').addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // keep "open in new tab"
+    e.preventDefault();
+    try { history.scrollRestoration = 'manual'; } catch (err) {}
+    window.scrollTo(0, 0);
+    window.location.href = window.location.pathname;
+  });
+
   // ---------- Header: scrolled state + mobile menu ----------
   var header = document.querySelector('.site-header');
   var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 4); };
