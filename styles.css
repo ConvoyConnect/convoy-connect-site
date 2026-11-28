@@ -231,7 +231,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   color: var(--navy); font-size: 1.05rem; font-variation-settings: "wdth" var(--wide); font-weight: 800;
 }
 .route__label--a { left: 28%; top: 7%; }
-.route__label--mid { right: 29%; top: 47%; text-align: right; max-width: 170px; }
+.route__label--mid { right: 31%; top: 45%; text-align: right; max-width: 170px; }
 .route__label--b { left: 0; bottom: 4%; max-width: 54%; }
 .route__label--b strong { color: var(--red-deep); }
 
@@ -433,6 +433,8 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 @media (max-width: 520px) {
   .route__label { font-size: 0.8125rem; }
   .route__label strong { font-size: 0.95rem; }
-  .route__label--mid { right: 31%; max-width: 120px; }
+  .route__label--a { left: 32%; top: 1%; }
+  /* Keep the middle label in the free space left of the curve (it swings left below the middle node) */
+  .route__label--mid { top: 43%; right: 33%; max-width: 180px; }
   .hero__actions .btn { width: 100%; }
 }
