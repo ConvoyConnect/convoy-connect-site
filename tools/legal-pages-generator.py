@@ -16,19 +16,19 @@ def page(slug, title, desc, body):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} | Convoy Connect</title>
   <meta name="description" content="{desc}">
-  <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=3">
-  <link rel="icon" type="image/png" href="logo/favicon.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=4">
+  <link rel="icon" type="image/png" href="logo/favicon.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <a class="skip-link" href="#main">Naar de inhoud</a>
   <header class="site-header legal-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand" aria-label="Convoy Connect, naar de homepage">
-        <img src="logo/logo.svg?v=3" alt="Convoy Connect" width="1326" height="224">
+        <img src="logo/logo.svg?v=4" alt="Convoy Connect" width="1326" height="224">
       </a>
       <a href="index.html" class="legal-back">Naar de homepage</a>
     </div>
