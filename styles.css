@@ -362,7 +362,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .proof__item h3 { font-size: var(--step-1); }
 .proof__item p:last-child { color: var(--steel); }
 .proof__item--accent { background: var(--navy); color: var(--white); }
-.proof__item--accent .proof__figure { color: var(--red); }
+.proof__item--accent .proof__figure { color: var(--white); }
 .proof__item--accent p:last-child { color: var(--on-navy-muted); }
 
 /* Contact form */
