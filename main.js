@@ -507,8 +507,11 @@
       return Math.min(1, fadeIn, fadeOut);
     }
 
+    var lastP = -1;
     function update() {
       var p = progress();
+      if (p === lastP) return; // e.g. scrolled past the hero: nothing to redo
+      lastP = p;
       frameGoal = p * (FRAMES - 1);
       bar.style.setProperty('--p', p.toFixed(4));
       panels.forEach(function (el) {
@@ -583,25 +586,34 @@
     route.classList.add('is-live');
 
     // 0 once the diagram's top has risen to 72% of the screen height,
-    // 1 when its bottom reaches 68%, so the line finishes while the whole route is in view
+    // 1 when its bottom reaches 68% (78% on desktop, so the line arrives a little sooner there)
+    var wide = window.matchMedia('(min-width: 1024px)');
     function routeProgress() {
       var r = route.getBoundingClientRect(), vh = window.innerHeight;
-      var start = vh * 0.72, end = vh * 0.68;
+      var start = vh * 0.72, end = vh * (wide.matches ? 0.78 : 0.68);
       return Math.min(1, Math.max(0, (start - r.top) / (r.height + start - end)));
     }
-    function drawRoute() {
-      routeTicking = false;
-      var p = routeProgress();
-      line.style.strokeDashoffset = (1 - p).toFixed(4);
-      route.classList.toggle('reach-mid', p > 0.5);
-      route.classList.toggle('reach-b', p > 0.97);
+    // The line eases toward the scroll position instead of jumping to it,
+    // so fast scrolls (big jumps per frame) still draw smoothly
+    var routeGoal = routeProgress(), routeAt = routeGoal;
+    function paintRoute() {
+      line.style.strokeDashoffset = (1 - routeAt).toFixed(4);
+      route.classList.toggle('reach-mid', routeAt > 0.5);
+      route.classList.toggle('reach-b', routeAt > 0.97);
+    }
+    function routeTick() {
+      routeAt += (routeGoal - routeAt) * 0.22;
+      if (Math.abs(routeGoal - routeAt) < 0.001) routeAt = routeGoal;
+      paintRoute();
+      if (routeAt !== routeGoal) requestAnimationFrame(routeTick); else routeTicking = false;
     }
     function onRouteScroll() {
-      if (!routeTicking) { routeTicking = true; requestAnimationFrame(drawRoute); }
+      routeGoal = routeProgress();
+      if (!routeTicking && routeGoal !== routeAt) { routeTicking = true; requestAnimationFrame(routeTick); }
     }
     window.addEventListener('scroll', onRouteScroll, { passive: true });
     window.addEventListener('resize', onRouteScroll);
-    drawRoute();
+    paintRoute();
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
