@@ -11,6 +11,7 @@
   --on-navy-muted: #C9D8E8;
 
   --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Archivo Narrow", "Arial Narrow", system-ui, sans-serif; /* bold headings, numbers, buttons */
   --wide: 125;             /* matches the logo's extended letterforms */
 
   --step--1: 0.875rem;
@@ -455,3 +456,21 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   .route__label--mid { top: 43%; right: 33%; max-width: 180px; }
   .hero__actions .btn { width: 100%; }
 }
+
+/* Display type: Barlow Condensed for the bold headings, big numbers and buttons.
+   Body text stays Archivo. Condensed letters read smaller, so the big sizes get a little extra. */
+h1, h2, h3, .hero__title, .h2, .feature-card__title, .proof__figure, .vhero__bold, .vhero__statement,
+.route__label strong, .step::before, .contact__direct, .site-footer__tagline, .btn, .notfound__code {
+  font-family: var(--font-display); font-variation-settings: normal; letter-spacing: 0.005em;
+}
+.vhero__title { font-size: clamp(3rem, 1rem + 6.4vw, 6.5rem); }
+/* The narrow headline no longer sets the intro's width; give the intro its own measure */
+.vhero__lead { width: auto; min-width: 0; max-width: 38em; }
+.hero__title, .h2, .legal h1 { font-size: calc(var(--step-3) * 1.18); }
+.vhero__statement { font-size: calc(var(--step-3) * 1.12); }
+.feature-card__title, .panel h3, .site-footer__tagline, .contact__direct { font-size: calc(var(--step-2) * 1.15); }
+.step h3, .proof__item h3 { font-size: calc(var(--step-1) * 1.15); }
+.proof__figure { font-size: calc(var(--step-4) * 1.15); }
+.route__label strong { font-size: 1.2rem; }
+@media (max-width: 520px) { .route__label strong { font-size: 1.05rem; } }
+.btn { font-size: 1.125rem; letter-spacing: 0.02em; }
