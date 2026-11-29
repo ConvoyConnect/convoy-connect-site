@@ -17,7 +17,7 @@
     'hero.cta1': 'Bied apparatuur of vrachtruimte aan',
     'hero.cta2': 'Bekijk de werkwijze',
     'hero.cue': 'Scroll om de reis te volgen',
-    'hero.s3': 'Met jouw donatie betalen we vracht, douane en opslag, zodat medische hulp in Soedan aankomt.',
+    'hero.s3': 'Met uw donatie betalen we vracht, douane en opslag, zodat medische hulp in Soedan aankomt.',
     'hero.routeTitle': 'Van punt A naar punt B.',
     'route.aTitle': 'Nederland',
     'route.a': 'Punt A: overschot bij een Nederlands ziekenhuis, leverancier of havenbedrijf',
