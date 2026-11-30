@@ -1,45 +1,171 @@
+"""Builds the privacy statement in Dutch, English and French.
+
+Usage: python3 tools/legal-pages-generator.py .
+
+The content follows Article 13 GDPR and is limited to what Convoy Connect actually does:
+email/phone contact (via Google Workspace) and website hosting (GitHub Pages).
+Update it before anything new starts (donations, shipments, a newsletter, analytics, ...).
+"""
 import os, sys
 OUT = sys.argv[1]
-DATES = {'disclaimer.html': '29 november 2026', 'cookiebeleid.html': '29 november 2026', 'privacyverklaring.html': '29 november 2026'}
-DRAFT = ('<p class="legal__draft"><strong>Concept.</strong> Deze tekst is een eerste opzet en wordt nog '
-         'gecontroleerd voordat de stichting officieel van start gaat.</p>')
 
-def page(slug, title, desc, body):
-    links = [('disclaimer.html', 'Disclaimer'), ('cookiebeleid.html', 'Cookiebeleid'), ('privacyverklaring.html', 'Privacyverklaring')]
-    cur = ' aria-current="page"'
-    legal = '\n'.join(
-        f'        <li><a href="{h}"{cur if h == slug else ""}>{t}</a></li>' for h, t in links)
+UPDATED = {'nl': '30 november 2026', 'en': '30 November 2026', 'fr': '30 novembre 2026'}
+SLUG = {'nl': 'privacyverklaring.html', 'en': 'privacy-statement.html', 'fr': 'declaration-de-confidentialite.html'}
+LANGNAME = {'nl': 'Nederlands', 'en': 'English', 'fr': 'Français'}
+
+ADDRESS = 'Coolhaven 222C<br>3024 AN Rotterdam'
+MAIL = '<a href="mailto:info@convoyconnect.nl">info@convoyconnect.nl</a>'
+PHONE = '<a href="tel:+31624546910">+31 6 24546910</a>'
+GOOGLE_TERMS = 'https://cloud.google.com/terms/data-processing-addendum'
+GITHUB_PRIVACY = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
+AP = {'nl': 'https://autoriteitpersoonsgegevens.nl', 'en': 'https://www.autoriteitpersoonsgegevens.nl/en', 'fr': 'https://www.autoriteitpersoonsgegevens.nl/en'}
+
+UI = {
+  'nl': dict(title='Privacyverklaring', desc='Privacyverklaring van Stichting Convoy Connect (in oprichting).', skip='Naar de inhoud',
+             home='Naar de homepage', brand='Convoy Connect, naar de homepage', updated='Laatst bijgewerkt:'),
+  'en': dict(title='Privacy statement', desc='Privacy statement of Stichting Convoy Connect (in formation).', skip='Skip to content',
+             home='Back to the homepage', brand='Convoy Connect, to the homepage', updated='Last updated:'),
+  'fr': dict(title='Déclaration de confidentialité', desc='Déclaration de confidentialité de la Stichting Convoy Connect (en cours de constitution).', skip='Aller au contenu',
+             home='Retour à l’accueil', brand='Convoy Connect, vers l’accueil', updated='Dernière mise à jour :'),
+}
+
+BODY = {}
+
+BODY['nl'] = f'''
+      <h2>Wie is verantwoordelijk</h2>
+      <p>Stichting Convoy Connect is in oprichting. Totdat de stichting bij de notaris is opgericht, is Jonne Brandligt, de oprichter, verantwoordelijk voor de verwerking van de persoonsgegevens in deze verklaring.</p>
+      <p>{ADDRESS}<br>E-mail: {MAIL}<br>Telefoon: {PHONE}</p>
+
+      <h2>Als u contact met ons opneemt</h2>
+      <p>Als u ons mailt of belt, verwerken wij de gegevens die u ons daarbij geeft: uw naam, de naam van uw organisatie, uw e-mailadres of telefoonnummer en de inhoud van uw bericht. Het contactformulier op deze website verstuurt zelf niets: het zet uw bericht klaar in uw eigen e-mailprogramma, en wij ontvangen het pas als u die e-mail verstuurt.</p>
+      <p><strong>Doel en grondslag.</strong> Wij gebruiken deze gegevens om uw vraag of aanbod te beantwoorden en, als u dat wilt, een samenwerking voor te bereiden. Dat doen wij op basis van ons gerechtvaardigd belang (artikel 6, lid 1, onder f, AVG): wij willen vragen en aanbiedingen van zorginstellingen, leveranciers, logistieke partners, hulporganisaties en donateurs kunnen afhandelen om het doel van de stichting te bereiken. U kunt bij ons opvragen hoe wij dit belang hebben afgewogen tegen uw privacy.</p>
+      <p><strong>Verplicht?</strong> U bent niet verplicht ons gegevens te geven. Zonder e-mailadres of telefoonnummer kunnen wij u alleen niet antwoorden.</p>
+      <p><strong>Bewaartermijn.</strong> Wij verwijderen uw e-mails, berichten en contactgegevens uiterlijk één jaar na ons laatste contact met u.</p>
+      <p><strong>Ontvanger.</strong> Onze e-mail loopt via Google Workspace. Google verwerkt de e-mails in onze opdracht, op basis van een verwerkersovereenkomst. Google kan de e-mails ook buiten de Europese Economische Ruimte (EER) verwerken, onder meer in de Verenigde Staten. Voor de Verenigde Staten geldt het adequaatheidsbesluit van de Europese Commissie voor het EU-VS Data Privacy Framework, waaronder Google LLC is gecertificeerd. Voor andere landen buiten de EER zonder adequaatheidsbesluit gelden de standaardcontractbepalingen van de Europese Commissie. Die standaardcontractbepalingen maken deel uit van de <a href="{GOOGLE_TERMS}" rel="noopener">verwerkersvoorwaarden van Google</a>.</p>
+
+      <h2>Als u onze website bezoekt</h2>
+      <p>Onze website wordt gehost door GitHub (GitHub Pages). Om de website naar uw browser te sturen, heeft GitHub uw IP-adres nodig; zonder IP-adres kunt u de website niet bezoeken. Bij elk bezoek legt GitHub uw IP-adres vast om de website en de dienst te beveiligen. Dat gebeurt ook als uw e-mailprogramma het logo in onze e-mails van onze website laadt. Wij kunnen deze gegevens niet inzien. GitHub is er zelf verantwoordelijk voor en bepaalt zelf hoe lang het ze bewaart; zie de <a href="{GITHUB_PRIVACY}" rel="noopener">privacyverklaring van GitHub</a>. GitHub verwerkt gegevens onder meer in de Verenigde Staten en is gecertificeerd onder het EU-VS Data Privacy Framework.</p>
+      <p>Wij hosten onze website bij GitHub op basis van ons gerechtvaardigd belang (artikel 6, lid 1, onder f, AVG): een website die betrouwbaar bereikbaar en beveiligd is.</p>
+
+      <h2>Uw rechten</h2>
+      <p>U hebt het recht ons te vragen om:</p>
+      <ul>
+        <li><strong>inzage:</strong> welke gegevens wij van u hebben en wat wij ermee doen;</li>
+        <li><strong>rectificatie:</strong> het verbeteren van onjuiste of onvolledige gegevens;</li>
+        <li><strong>wissing:</strong> het verwijderen van uw gegevens;</li>
+        <li><strong>beperking:</strong> het tijdelijk stoppen van de verwerking, bijvoorbeeld terwijl wij uw bezwaar of de juistheid van uw gegevens beoordelen.</li>
+      </ul>
+      <p>Het recht op overdraagbaarheid van gegevens geldt hier niet, omdat wij uw gegevens niet verwerken op basis van toestemming of een overeenkomst.</p>
+      <p>Stuur uw verzoek naar {MAIL}.</p>
+
+      <h2>Recht van bezwaar</h2>
+      <p>U kunt op elk moment bezwaar maken tegen de verwerking van uw gegevens op basis van ons gerechtvaardigd belang, om redenen die verband houden met uw specifieke situatie. Wij stoppen dan met de verwerking, tenzij wij dwingende gerechtvaardigde gronden hebben die zwaarder wegen dan uw belangen, rechten en vrijheden, of de gegevens nodig hebben om een rechtsvordering in te stellen, uit te oefenen of te onderbouwen (artikel 21 AVG). Stuur uw bezwaar naar {MAIL}.</p>
+
+      <h2>Klacht</h2>
+      <p>U hebt het recht een klacht in te dienen bij een toezichthoudende autoriteit. In Nederland is dat de <a href="{AP['nl']}" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>'''
+
+BODY['en'] = f'''
+      <h2>Who is responsible</h2>
+      <p>Stichting Convoy Connect is a foundation in formation. Until the foundation has been established before a notary, its founder Jonne Brandligt is responsible for the processing of the personal data described in this statement.</p>
+      <p>{ADDRESS}<br>The Netherlands<br>Email: {MAIL}<br>Phone: {PHONE}</p>
+
+      <h2>When you contact us</h2>
+      <p>When you email or call us, we process the information you give us: your name, the name of your organisation, your email address or phone number, and the content of your message. The contact form on this website does not send anything itself: it prepares your message in your own email program, and we only receive it once you send that email.</p>
+      <p><strong>Purpose and legal basis.</strong> We use this information to answer your question or offer and, if you wish, to prepare a collaboration. We do so on the basis of our legitimate interest (Article 6(1)(f) GDPR): we want to be able to handle questions and offers from healthcare institutions, suppliers, logistics partners, aid organisations and donors in order to achieve the foundation’s purpose. You can ask us how we have balanced this interest against your privacy.</p>
+      <p><strong>Required?</strong> You are not obliged to give us any information. Without an email address or phone number, however, we cannot reply to you.</p>
+      <p><strong>Retention period.</strong> We delete your emails, messages and contact details no later than one year after our last contact with you.</p>
+      <p><strong>Recipient.</strong> Our email runs on Google Workspace. Google processes the emails on our behalf, under a data processing agreement. Google may also process the emails outside the European Economic Area (EEA), including in the United States. For the United States, the European Commission’s adequacy decision for the EU-U.S. Data Privacy Framework applies; Google LLC is certified under that framework. For other countries outside the EEA without an adequacy decision, the European Commission’s standard contractual clauses apply. Those standard contractual clauses form part of <a href="{GOOGLE_TERMS}" rel="noopener">Google’s data processing terms</a>.</p>
+
+      <h2>When you visit our website</h2>
+      <p>Our website is hosted by GitHub (GitHub Pages). GitHub needs your IP address to send the website to your browser; without it, you cannot visit the website. On every visit, GitHub logs your IP address to keep the website and its service secure. This also happens when your email program loads the logo in our emails from our website. We cannot access this data. GitHub is itself responsible for it and decides how long it keeps it; see <a href="{GITHUB_PRIVACY}" rel="noopener">GitHub’s privacy statement</a>. GitHub processes data in, among other places, the United States and is certified under the EU-U.S. Data Privacy Framework.</p>
+      <p>We host our website with GitHub on the basis of our legitimate interest (Article 6(1)(f) GDPR): a website that is reliably available and secure.</p>
+
+      <h2>Your rights</h2>
+      <p>You have the right to ask us for:</p>
+      <ul>
+        <li><strong>access:</strong> which data we hold about you and what we do with it;</li>
+        <li><strong>rectification:</strong> correction of inaccurate or incomplete data;</li>
+        <li><strong>erasure:</strong> deletion of your data;</li>
+        <li><strong>restriction:</strong> a temporary stop to the processing, for example while we assess your objection or the accuracy of your data.</li>
+      </ul>
+      <p>The right to data portability does not apply here, because we do not process your data on the basis of consent or a contract.</p>
+      <p>Send your request to {MAIL}.</p>
+
+      <h2>Right to object</h2>
+      <p>You may object at any time, on grounds relating to your particular situation, to the processing of your data based on our legitimate interest. We will then stop the processing, unless we have compelling legitimate grounds that override your interests, rights and freedoms, or need the data to establish, exercise or defend legal claims (Article 21 GDPR). Send your objection to {MAIL}.</p>
+
+      <h2>Complaints</h2>
+      <p>You have the right to lodge a complaint with a supervisory authority. In the Netherlands, this is the <a href="{AP['en']}" rel="noopener">Dutch Data Protection Authority (Autoriteit Persoonsgegevens)</a>.</p>'''
+
+BODY['fr'] = f'''
+      <h2>Qui est responsable</h2>
+      <p>La Stichting Convoy Connect est une fondation en cours de constitution. Jusqu’à sa constitution par acte notarié, son fondateur Jonne Brandligt est responsable du traitement des données personnelles décrit dans la présente déclaration.</p>
+      <p>{ADDRESS}<br>Pays-Bas<br>E-mail : {MAIL}<br>Téléphone : {PHONE}</p>
+
+      <h2>Lorsque vous nous contactez</h2>
+      <p>Lorsque vous nous écrivez par e-mail ou nous appelez, nous traitons les informations que vous nous communiquez : votre nom, le nom de votre organisation, votre adresse e-mail ou votre numéro de téléphone, et le contenu de votre message. Le formulaire de contact de ce site n’envoie rien lui-même : il prépare votre message dans votre propre messagerie, et nous ne le recevons que lorsque vous envoyez cet e-mail.</p>
+      <p><strong>Finalité et base juridique.</strong> Nous utilisons ces informations pour répondre à votre question ou à votre offre et, si vous le souhaitez, pour préparer une collaboration. Nous le faisons sur la base de notre intérêt légitime (article 6, paragraphe 1, point f), du RGPD) : nous voulons pouvoir traiter les questions et les offres des établissements de santé, des fournisseurs, des partenaires logistiques, des organisations humanitaires et des donateurs afin de réaliser l’objet de la fondation. Vous pouvez nous demander comment nous avons mis en balance cet intérêt et le respect de votre vie privée.</p>
+      <p><strong>Obligatoire ?</strong> Vous n’êtes pas obligé de nous communiquer des informations. Sans adresse e-mail ni numéro de téléphone, nous ne pouvons toutefois pas vous répondre.</p>
+      <p><strong>Durée de conservation.</strong> Nous supprimons vos e-mails, messages et coordonnées au plus tard un an après notre dernier contact avec vous.</p>
+      <p><strong>Destinataire.</strong> Notre messagerie fonctionne avec Google Workspace. Google traite les e-mails pour notre compte, dans le cadre d’un contrat de sous-traitance. Google peut également traiter les e-mails en dehors de l’Espace économique européen (EEE), notamment aux États-Unis. Pour les États-Unis s’applique la décision d’adéquation de la Commission européenne relative au cadre de protection des données UE-États-Unis (EU-U.S. Data Privacy Framework), au titre duquel Google LLC est certifiée. Pour les autres pays situés hors de l’EEE qui ne font pas l’objet d’une décision d’adéquation, les clauses contractuelles types de la Commission européenne s’appliquent. Ces clauses contractuelles types font partie des <a href="{GOOGLE_TERMS}" rel="noopener">conditions de traitement des données de Google</a>.</p>
+
+      <h2>Lorsque vous visitez notre site</h2>
+      <p>Notre site est hébergé par GitHub (GitHub Pages). GitHub a besoin de votre adresse IP pour transmettre le site à votre navigateur ; sans elle, vous ne pouvez pas consulter le site. À chaque visite, GitHub enregistre votre adresse IP afin d’assurer la sécurité du site et du service. Cela se produit également lorsque votre messagerie charge depuis notre site le logo figurant dans nos e-mails. Nous n’avons pas accès à ces données. GitHub en est lui-même responsable et décide de leur durée de conservation ; voir la <a href="{GITHUB_PRIVACY}" rel="noopener">déclaration de confidentialité de GitHub</a>. GitHub traite des données notamment aux États-Unis et est certifié au titre du cadre de protection des données UE-États-Unis.</p>
+      <p>Nous hébergeons notre site chez GitHub sur la base de notre intérêt légitime (article 6, paragraphe 1, point f), du RGPD) : disposer d’un site fiable, accessible et sécurisé.</p>
+
+      <h2>Vos droits</h2>
+      <p>Vous avez le droit de nous demander :</p>
+      <ul>
+        <li><strong>l’accès :</strong> quelles données nous détenons sur vous et ce que nous en faisons ;</li>
+        <li><strong>la rectification :</strong> la correction de données inexactes ou incomplètes ;</li>
+        <li><strong>l’effacement :</strong> la suppression de vos données ;</li>
+        <li><strong>la limitation :</strong> l’arrêt temporaire du traitement, par exemple pendant que nous examinons votre opposition ou l’exactitude de vos données.</li>
+      </ul>
+      <p>Le droit à la portabilité des données ne s’applique pas ici, car nous ne traitons pas vos données sur la base de votre consentement ou d’un contrat.</p>
+      <p>Envoyez votre demande à {MAIL}.</p>
+
+      <h2>Droit d’opposition</h2>
+      <p>Vous pouvez à tout moment vous opposer, pour des raisons tenant à votre situation particulière, au traitement de vos données fondé sur notre intérêt légitime. Nous cessons alors le traitement, sauf si nous avons des motifs légitimes et impérieux qui prévalent sur vos intérêts, droits et libertés, ou si les données sont nécessaires à la constatation, à l’exercice ou à la défense de droits en justice (article 21 du RGPD). Envoyez votre opposition à {MAIL}.</p>
+
+      <h2>Réclamation</h2>
+      <p>Vous avez le droit d’introduire une réclamation auprès d’une autorité de contrôle. Aux Pays-Bas, il s’agit de l’<a href="{AP['fr']}" rel="noopener">Autoriteit Persoonsgegevens (autorité néerlandaise de protection des données)</a>.</p>'''
+
+
+def page(lang):
+    ui = UI[lang]
+    others = ' · '.join(f'<a href="{SLUG[o]}" lang="{o}" hreflang="{o}">{LANGNAME[o]}</a>' for o in ('en', 'fr', 'nl') if o != lang)
+    alternates = '\n'.join(f'  <link rel="alternate" hreflang="{o}" href="https://convoyconnect.nl/{SLUG[o]}">' for o in ('en', 'fr', 'nl'))
     return f'''<!doctype html>
-<html lang="nl">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} | Convoy Connect</title>
-  <meta name="description" content="{desc}">
+  <title>{ui['title']} | Convoy Connect</title>
+  <meta name="description" content="{ui['desc']}">
+{alternates}
   <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=5">
   <link rel="icon" type="image/png" href="logo/favicon.png?v=5">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
-  <a class="skip-link" href="#main">Naar de inhoud</a>
+  <a class="skip-link" href="#main">{ui['skip']}</a>
   <header class="site-header legal-header">
     <div class="container site-header__inner">
-      <a href="index.html" class="brand" aria-label="Convoy Connect, naar de homepage">
-        <img src="logo/logo.svg?v=5" alt="Convoy Connect" width="1326" height="224">
+      <a href="index.html" class="brand" aria-label="{ui['brand']}">
+        <picture>
+          <source media="(max-width: 499px)" srcset="logo/mark.svg?v=5" width="378" height="235">
+          <img src="logo/logo.svg?v=5" alt="Convoy Connect" width="1326" height="224">
+        </picture>
       </a>
-      <a href="index.html" class="legal-back">Naar de homepage</a>
+      <a href="index.html" class="legal-back">{ui['home']}</a>
     </div>
   </header>
 
   <main id="main" class="legal">
     <div class="container">
-      <h1>{title}</h1>
-      <p class="legal__meta">Laatst bijgewerkt: {DATES[slug]}</p>
-      {DRAFT}
-{body}
+      <h1>{ui['title']}</h1>
+      <p class="legal__meta">{ui['updated']} {UPDATED[lang]} · {others}</p>
+{BODY[lang]}
     </div>
   </main>
 
@@ -47,7 +173,7 @@ def page(slug, title, desc, body):
     <div class="container site-footer__bottom">
       <p>&copy; 2026 Stichting Convoy Connect</p>
       <ul class="site-footer__legal">
-{legal}
+        <li><a href="{SLUG[lang]}" aria-current="page">{ui['title']}</a></li>
       </ul>
     </div>
   </footer>
@@ -55,96 +181,7 @@ def page(slug, title, desc, body):
 </html>
 '''
 
-CONTACT = ('Stichting Convoy Connect (in oprichting), Rotterdam. E-mail: '
-           '<a href="mailto:info@convoyconnect.nl">info@convoyconnect.nl</a>, telefoon: '
-           '<a href="tel:+31624546910">+31 6 24546910</a>.')
-
-disclaimer = f'''
-      <h2>Over deze website</h2>
-      <p>Deze website is van Stichting Convoy Connect (in oprichting). We stellen de informatie op deze website met zorg samen, maar we kunnen niet garanderen dat alles altijd volledig, juist en actueel is. Aan de inhoud kunt u geen rechten ontlenen.</p>
-
-      <h2>Geen advies</h2>
-      <p>De informatie op deze website is algemeen. Het is geen juridisch, fiscaal of logistiek advies. Ook informatie over sancties, exportregels en dual-use goederen is alleen bedoeld als achtergrond. Neem voor uw eigen situatie contact op met de bevoegde instanties of een adviseur.</p>
-
-      <h2>Organisaties en cijfers van anderen</h2>
-      <p>Op deze website noemen we organisaties waarmee we willen samenwerken of waarvan we het werkmodel als voorbeeld gebruiken. Dat betekent niet dat er een formele samenwerking is, tenzij we dat er uitdrukkelijk bij vermelden. Cijfers over andere organisaties komen uit hun eigen openbare publicaties.</p>
-
-      <h2>Links naar andere websites</h2>
-      <p>Deze website kan links bevatten naar websites van anderen. Wij zijn niet verantwoordelijk voor de inhoud of het privacybeleid van die websites.</p>
-
-      <h2>Aansprakelijkheid</h2>
-      <p>Stichting Convoy Connect is niet aansprakelijk voor schade die ontstaat door het gebruik van deze website of doordat de website tijdelijk niet bereikbaar is, behalve bij opzet of grove nalatigheid.</p>
-
-      <h2>Auteursrecht</h2>
-      <p>Teksten, het logo en de vormgeving van deze website zijn van Stichting Convoy Connect. Wilt u iets overnemen? Vraag het ons gerust. Beeldmateriaal van anderen gebruiken we volgens de licentie van de maker.</p>
-
-      <h2>Contact</h2>
-      <p>{CONTACT}</p>'''
-
-cookies = f'''
-      <h2>Kort gezegd</h2>
-      <p>Deze website plaatst geen cookies. We gebruiken geen analyse-, advertentie- of trackingcookies en volgen u niet over andere websites. Daarom vragen we u ook niet om toestemming via een cookiebanner.</p>
-
-      <h2>Wat we wel in uw browser bewaren</h2>
-      <p>Als u kiest tussen Engels, Frans en Nederlands, onthoudt uw browser die keuze, zodat de website de volgende keer in dezelfde taal opent. Die keuze staat alleen op uw eigen apparaat (in de lokale opslag van uw browser), wordt niet naar ons verstuurd en bevat geen persoonsgegevens. U kunt hem op elk moment wissen via de instellingen van uw browser.</p>
-
-      <h2>Lettertypen van Google</h2>
-      <p>Voor de letters op deze website gebruiken we Google Fonts. Uw browser haalt het lettertype op bij de servers van Google. Daarbij ziet Google uw IP-adres, zoals bij elk bezoek aan een website. Google Fonts plaatst daarbij geen cookies. Meer hierover leest u in het <a href="https://policies.google.com/privacy" rel="noopener">privacybeleid van Google</a>.</p>
-
-      <h2>Wijzigingen</h2>
-      <p>Gaan we in de toekomst wel cookies gebruiken, bijvoorbeeld om bezoekersaantallen te meten, dan passen we dit cookiebeleid aan en vragen we waar nodig eerst uw toestemming.</p>
-
-      <h2>Vragen</h2>
-      <p>{CONTACT}</p>'''
-
-privacy = f'''
-      <h2>Wie zijn wij</h2>
-      <p>{CONTACT} Wij zijn verantwoordelijk voor de verwerking van de persoonsgegevens die in deze privacyverklaring staan.</p>
-
-      <h2>Welke gegevens we verwerken</h2>
-      <p>We verwerken alleen gegevens die u zelf aan ons geeft, bijvoorbeeld als u ons mailt of belt:</p>
-      <ul>
-        <li>uw naam;</li>
-        <li>de naam van uw organisatie, als u die noemt;</li>
-        <li>uw e-mailadres en eventueel uw telefoonnummer;</li>
-        <li>wat u ons in uw bericht vertelt, zoals welke apparatuur of vrachtruimte u aanbiedt.</li>
-      </ul>
-      <p>Als u het contactformulier op deze website invult, verstuurt het uw naam, uw organisatie, uw e-mailadres, het onderwerp dat u kiest en uw bericht via de dienst FormSubmit. FormSubmit stuurt die gegevens als e-mail door naar info@convoyconnect.nl. U kunt ons ook rechtstreeks mailen; dan komt uw bericht zonder tussenkomst van FormSubmit bij ons binnen.</p>
-
-      <h2>Waarvoor we uw gegevens gebruiken</h2>
-      <ul>
-        <li>om uw vraag of aanbod te beantwoorden;</li>
-        <li>om een zending te organiseren als u apparatuur, vrachtruimte of een donatie aanbiedt;</li>
-        <li>om onze administratie en verantwoording aan donateurs bij te houden, als u een gift of sponsoring doet.</li>
-      </ul>
-      <p>We doen dit omdat u zelf contact met ons opneemt en we uw verzoek willen afhandelen (gerechtvaardigd belang), of omdat het nodig is voor een afspraak met u. Voor de administratie van giften kan een wettelijke bewaarplicht gelden.</p>
-
-      <h2>Met wie we gegevens delen</h2>
-      <p>We verkopen uw gegevens nooit. We delen ze alleen als dat nodig is om een zending te regelen, bijvoorbeeld met een transportpartner of een erkende hulporganisatie, en dan alleen de gegevens die daarvoor nodig zijn. Dat bespreken we eerst met u.</p>
-      <p>Daarnaast gebruiken we twee diensten die gegevens voor ons verwerken:</p>
-      <ul>
-        <li><a href="https://formsubmit.co" rel="noopener">FormSubmit</a>, dat berichten uit het contactformulier als e-mail naar ons doorstuurt;</li>
-        <li><a href="https://workspace.google.com" rel="noopener">Google Workspace</a>, waar onze e-mail op @convoyconnect.nl loopt en berichten worden bewaard.</li>
-      </ul>
-
-      <h2>Hoe lang we gegevens bewaren</h2>
-      <p>We bewaren uw gegevens niet langer dan nodig. Berichten en contactgegevens verwijderen we uiterlijk twee jaar na ons laatste contact, tenzij we ze langer moeten bewaren voor de wet, zoals gegevens over giften voor de fiscale bewaarplicht van zeven jaar.</p>
-
-      <h2>Uw rechten</h2>
-      <p>U mag ons altijd vragen welke gegevens we van u hebben. U kunt ook vragen om ze te verbeteren of te verwijderen, of bezwaar maken tegen het gebruik ervan. Stuur daarvoor een e-mail naar <a href="mailto:info@convoyconnect.nl">info@convoyconnect.nl</a>. We reageren binnen vier weken.</p>
-      <p>Bent u het niet eens met hoe we met uw gegevens omgaan? Dan kunt u een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
-
-      <h2>Beveiliging</h2>
-      <p>We nemen passende maatregelen om uw gegevens te beschermen, zoals beveiligde e-mail en accounts met sterke wachtwoorden. Alleen bestuursleden die uw verzoek afhandelen, hebben toegang tot uw gegevens.</p>
-
-      <h2>Bezoek aan deze website</h2>
-      <p>Deze website gebruikt geen cookies en geen analysediensten. Lees meer in ons <a href="cookiebeleid.html">cookiebeleid</a>.</p>'''
-
-pages = {
-  'disclaimer.html': ('Disclaimer', 'Disclaimer van Stichting Convoy Connect.', disclaimer),
-  'cookiebeleid.html': ('Cookiebeleid', 'Cookiebeleid van Stichting Convoy Connect: deze website plaatst geen cookies.', cookies),
-  'privacyverklaring.html': ('Privacyverklaring', 'Privacyverklaring van Stichting Convoy Connect.', privacy),
-}
-for slug, (t, d, b) in pages.items():
-    open(os.path.join(OUT, slug), 'w').write(page(slug, t, d, b))
-print('written', list(pages))
+for lang in ('nl', 'en', 'fr'):
+    with open(os.path.join(OUT, SLUG[lang]), 'w', encoding='utf-8') as f:
+        f.write(page(lang))
+print('written', [SLUG[l] for l in ('nl', 'en', 'fr')])
