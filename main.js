@@ -108,6 +108,8 @@
     'form.msg': 'Bericht',
     'form.msgErr': 'Beschrijf kort wat u kunt aanbieden of nodig heeft.',
     'form.submit': 'Bericht versturen',
+    'form.privacyPre': 'Zo gaan we met uw gegevens om:',
+    'form.privacyLink': 'privacyverklaring',
     'footer.about': 'Stichting Convoy Connect is een Rotterdamse stichting in oprichting die logistiek bemiddelt tussen overtollige medische apparatuur en geaccrediteerde humanitaire organisaties.',
     'footer.aboutTitle': 'Over ons',
     'footer.tagline': 'Wat hier overbodig is, is daar levensreddend.',
@@ -115,8 +117,6 @@
     'footer.details': 'Stichtingsgegevens',
     'footer.contact': 'Contact',
     'footer.nl': 'Nederland',
-    'footer.disclaimer': 'Disclaimer',
-    'footer.cookies': 'Cookiebeleid',
     'footer.privacy': 'Privacyverklaring',
     'footer.kvk': 'KvK-nummer: volgt',
     'footer.anbi': 'ANBI-status: volgt'
@@ -227,6 +227,8 @@
     'form.msg': 'Message',
     'form.msgErr': 'Décrivez brièvement ce que vous pouvez proposer ou ce dont vous avez besoin.',
     'form.submit': 'Envoyer le message',
+    'form.privacyPre': 'Ce que nous faisons de vos données :',
+    'form.privacyLink': 'déclaration de confidentialité',
     'footer.about': 'La Stichting Convoy Connect est une fondation en cours de création, basée à Rotterdam, qui fait le lien logistique entre le matériel médical excédentaire et des organisations humanitaires accréditées.',
     'footer.aboutTitle': 'À propos',
     'footer.tagline': 'Ce qui est superflu ici sauve des vies là-bas.',
@@ -234,16 +236,14 @@
     'footer.details': 'Informations sur la fondation',
     'footer.contact': 'Contact',
     'footer.nl': 'Pays-Bas',
-    'footer.disclaimer': 'Avertissement',
-    'footer.cookies': 'Politique de cookies',
     'footer.privacy': 'Déclaration de confidentialité',
     'footer.kvk': 'Numéro KvK (Chambre de commerce) : à venir',
     'footer.anbi': 'Statut ANBI : à venir'
   };
   var STATUS = {
-    en: { sending: 'Sending…', sent: 'Thank you, your message has been sent. We\u2019ll get back to you within a few working days.', failed: 'Your message could not be sent. Please email us at info@convoyconnect.nl.', invalid: 'Some fields need attention. Check the messages below each field.' },
-    nl: { sending: 'Bezig met versturen…', sent: 'Dank u wel, uw bericht is verstuurd. We reageren binnen enkele werkdagen.', failed: 'Uw bericht kon niet worden verstuurd. Mail ons gerust via info@convoyconnect.nl.', invalid: 'Enkele velden hebben aandacht nodig. Bekijk de meldingen onder de velden.' },
-    fr: { sending: 'Envoi en cours…', sent: 'Merci, votre message a bien été envoyé. Nous vous répondrons sous quelques jours ouvrables.', failed: 'Votre message n\u2019a pas pu être envoyé. Écrivez-nous à info@convoyconnect.nl.', invalid: 'Certains champs demandent votre attention. Consultez les messages sous chaque champ.' }
+    en: { opening: 'Your email app is opening with the message ready to send.', invalid: 'Some fields need attention. Check the messages below each field.' },
+    nl: { opening: 'Uw e-mailprogramma opent met het bericht klaar om te versturen.', invalid: 'Enkele velden hebben aandacht nodig. Bekijk de meldingen onder de velden.' },
+    fr: { opening: 'Votre messagerie s\u2019ouvre avec le message prêt à être envoyé.', invalid: 'Certains champs demandent votre attention. Consultez les messages sous chaque champ.' }
   };
 
   var nodes = document.querySelectorAll('[data-i18n]');
@@ -259,13 +259,13 @@
       if (dict[key] != null) el[lang === 'en' ? 'innerHTML' : 'textContent'] = dict[key];
     });
     document.documentElement.lang = lang;
+    document.querySelectorAll('[data-href-' + lang + ']').forEach(function (a) { a.setAttribute('href', a.getAttribute('data-href-' + lang)); });
     document.dispatchEvent(new Event('cc:lang'));
     document.querySelectorAll('.lang__btn').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
     var cur = document.querySelector('.lang-menu__current');
     if (cur) cur.textContent = lang.toUpperCase();
-    try { localStorage.setItem('cc-lang', lang); } catch (e) {}
   }
 
   // Language dropdown
@@ -283,10 +283,18 @@
     if (e.key === 'Escape' && !langList.hidden) { setLangMenu(false); langBtn.focus(); }
   });
   document.querySelectorAll('.lang__btn').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.dataset.lang); setLangMenu(false); langBtn.focus(); });
+    b.addEventListener('click', function () {
+      setLang(b.dataset.lang);
+      // Remember only a choice the visitor made, and only for this browser session
+      // (strictly necessary storage: exempt under art. 11.7a lid 3 Telecommunicatiewet)
+      try { sessionStorage.setItem('cc-lang', b.dataset.lang); } catch (e) {}
+      setLangMenu(false); langBtn.focus();
+    });
   });
   var saved = null;
-  try { saved = localStorage.getItem('cc-lang'); } catch (e) {}
+  try { saved = sessionStorage.getItem('cc-lang'); } catch (e) {}
+  // Older versions kept the choice permanently; remove that copy
+  try { localStorage.removeItem('cc-lang'); } catch (e) {}
   var browserLang = (navigator.language || '').slice(0, 2).toLowerCase();
   var startLang = saved || browserLang;
   if (startLang === 'nl' || startLang === 'fr') setLang(startLang);
@@ -355,7 +363,7 @@
     });
   });
 
-  // ---------- Contact form: validate, then send via FormSubmit to info@convoyconnect.nl ----------
+  // ---------- Contact form: validate, then open a pre-filled email (no third party involved) ----------
   // Buttons like "Donate" jump to the form with the matching request type chosen
   document.querySelectorAll('[data-form-type]').forEach(function (link) {
     link.addEventListener('click', function () {
@@ -391,36 +399,9 @@
     }
     var f = form.elements;
     var subject = f.type.value + ' | ' + f.name.value + (f.organisation.value ? ' (' + f.organisation.value + ')' : '');
-    // Plain form encoding keeps this a "simple" request (no CORS preflight round trip)
-    var data = new URLSearchParams({
-      _subject: 'Website: ' + subject,
-      _template: 'table',
-      _honey: f._honey.value,
-      Naam: f.name.value.trim(),
-      Organisatie: f.organisation.value.trim(),
-      email: f.email.value.trim(),
-      Onderwerp: f.type.value,
-      Bericht: f.message.value.trim(),
-      Taal: current
-    });
-    // Keep what was typed so it can be put back if sending fails
-    var saved = { name: f.name.value, organisation: f.organisation.value, email: f.email.value, type: f.type.selectedIndex, message: f.message.value };
-    // FormSubmit only answers once the email has gone out, which takes several seconds.
-    // Thank the visitor straight away; keepalive lets the request finish even if they leave the page.
-    status.textContent = STATUS[current].sent;
-    form.reset();
-    fetch('https://formsubmit.co/ajax/info@convoyconnect.nl', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: data,
-      keepalive: true
-    }).then(function (r) {
-      return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw new Error(d.message); });
-    }).catch(function () {
-      f.name.value = saved.name; f.organisation.value = saved.organisation; f.email.value = saved.email;
-      f.type.selectedIndex = saved.type; f.message.value = saved.message;
-      status.textContent = STATUS[current].failed;
-    });
+    var body = f.message.value + '\n\n' + f.name.value + '\n' + (f.organisation.value ? f.organisation.value + '\n' : '') + f.email.value;
+    status.textContent = STATUS[current].opening;
+    window.location.href = 'mailto:info@convoyconnect.nl?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 
   // ---------- Video hero: scroll position picks the frame ----------
