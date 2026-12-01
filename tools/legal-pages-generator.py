@@ -37,7 +37,7 @@ BODY['nl'] = f'''
       <p>{ADDRESS}<br>E-mail: {MAIL}<br>Telefoon: {PHONE}</p>
 
       <h2>Als u contact met ons opneemt</h2>
-      <p>Als u ons mailt of belt, verwerken wij de gegevens die u ons daarbij geeft: uw naam, de naam van uw organisatie, uw e-mailadres of telefoonnummer en de inhoud van uw bericht. Het contactformulier op deze website verstuurt zelf niets: het zet uw bericht klaar in uw eigen e-mailprogramma, en wij ontvangen het pas als u die e-mail verstuurt.</p>
+      <p>Als u ons mailt of belt, verwerken wij de gegevens die u ons daarbij geeft: uw naam, de naam van uw organisatie, uw e-mailadres of telefoonnummer en de inhoud van uw bericht. Het contactformulier op deze website verstuurt zelf niets: het zet uw bericht klaar in uw eigen e-mailprogramma. Wij ontvangen het pas als u die e-mail verstuurt.</p>
       <p><strong>Doel en grondslag.</strong> Wij gebruiken deze gegevens om uw vraag of aanbod te beantwoorden en, als u dat wilt, een samenwerking voor te bereiden. Dat doen wij op basis van ons gerechtvaardigd belang (artikel 6, lid 1, onder f, AVG): wij willen vragen en aanbiedingen van zorginstellingen, leveranciers, logistieke partners, hulporganisaties en donateurs kunnen afhandelen om het doel van de stichting te bereiken. U kunt bij ons opvragen hoe wij dit belang hebben afgewogen tegen uw privacy.</p>
       <p><strong>Verplicht?</strong> U bent niet verplicht ons gegevens te geven. Zonder e-mailadres of telefoonnummer kunnen wij u alleen niet antwoorden.</p>
       <p><strong>Bewaartermijn.</strong> Wij verwijderen uw e-mails, berichten en contactgegevens uiterlijk één jaar na ons laatste contact met u.</p>
