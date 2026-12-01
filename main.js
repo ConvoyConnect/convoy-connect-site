@@ -48,7 +48,7 @@
     'who.p3Title': 'U bent een erkende organisatie met een concrete behoefte',
     'who.p3a': 'Geef aan welke apparatuur u nodig heeft; het aanbod volgt de echte vraag, niet andersom',
     'who.p3b': 'Wij dekken vracht, douanedocumenten en opslag tot aan uw vrachtdeur',
-    'who.p3c': 'We sturen alleen apparatuur die is getest en aantoonbaar werkt',
+    'who.p3c': 'We versturen alleen apparatuur die getest is en aantoonbaar werkt',
     'who.p4Title': 'U wilt dat uw gift hulp verplaatst die al bestaat',
     'who.p4a': 'Uw donatie gaat vooral naar transport en coördinatie. Waar nodig gaat ze ook naar de aankoop van ontbrekende medische hulpmiddelen',
     'who.p4b': 'Elke zending wordt gedocumenteerd, van intake tot bevestigde aankomst',
