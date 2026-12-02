@@ -389,7 +389,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 /* Steps: a real sequence, so numbered */
 .steps { counter-reset: step; display: grid; gap: var(--space-3); margin-top: var(--space-5); }
 @media (min-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .steps { grid-template-columns: repeat(5, 1fr); gap: var(--space-2); } }
+@media (min-width: 1024px) { .steps { grid-template-columns: repeat(3, 1fr); gap: var(--space-5) var(--space-4); } }
 .step { counter-increment: step; position: relative; padding-top: 64px; }
 .step::before {
   content: counter(step); position: absolute; top: 0; left: 0; width: 44px; height: 44px;
@@ -399,7 +399,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .step:last-child::before { background: var(--red-deep); }
 @media (min-width: 1024px) {
   .step::after { content: ""; position: absolute; top: 21px; left: 52px; right: 8px; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
-  .step:last-child::after { display: none; }
+  .step:nth-child(3n)::after, .step:last-child::after { display: none; }
 }
 .step h3 { font-size: var(--step-1); font-weight: 750; }
 .step p { margin-top: 8px; color: var(--steel); font-size: 1rem; }
