@@ -237,9 +237,12 @@
     'footer.anbi': 'Statut ANBI : à venir'
   };
   var STATUS = {
-    en: { opening: 'Your email app is opening with the message ready to send.', invalid: 'Some fields need attention. Check the messages below each field.' },
-    nl: { opening: 'Uw e-mailprogramma opent met het bericht klaar om te versturen.', invalid: 'Enkele velden hebben aandacht nodig. Bekijk de meldingen onder de velden.' },
-    fr: { opening: 'Votre messagerie s\u2019ouvre avec le message prêt à être envoyé.', invalid: 'Certains champs demandent votre attention. Consultez les messages sous chaque champ.' }
+    en: { opening: 'Your email app is opening with the message ready to send.', invalid: 'Some fields need attention. Check the messages below each field.',
+          sending: 'Sending your message…', sent: 'Thank you. Your message has been sent. We\u2019ll get back to you within a few working days.', failed: 'Your message could not be sent. Please email us at info@convoyconnect.nl.' },
+    nl: { opening: 'Uw e-mailprogramma opent met het bericht klaar om te versturen.', invalid: 'Enkele velden hebben aandacht nodig. Bekijk de meldingen onder de velden.',
+          sending: 'Uw bericht wordt verstuurd…', sent: 'Bedankt. Uw bericht is verstuurd. We reageren binnen enkele werkdagen.', failed: 'Het versturen is niet gelukt. Mail ons op info@convoyconnect.nl.' },
+    fr: { opening: 'Votre messagerie s\u2019ouvre avec le message prêt à être envoyé.', invalid: 'Certains champs demandent votre attention. Consultez les messages sous chaque champ.',
+          sending: 'Envoi de votre message…', sent: 'Merci. Votre message a été envoyé. Nous répondons sous quelques jours ouvrables.', failed: 'L\u2019envoi n\u2019a pas abouti. Écrivez-nous à info@convoyconnect.nl.' }
   };
 
   var nodes = document.querySelectorAll('[data-i18n]');
@@ -359,7 +362,10 @@
     });
   });
 
-  // ---------- Contact form: validate, then open a pre-filled email (no third party involved) ----------
+  // ---------- Contact form: validate, then send it through our own Google Workspace (Apps Script) ----------
+  // FORM_ENDPOINT is the web app address of the Apps Script in the Workspace account of info@convoyconnect.nl.
+  // Left empty, the form falls back to opening a pre-filled email in the visitor's own email program.
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzDSdttYWJJOmd1ytHzUqFTnBrArne_716JaqKQdlLB6Yjwp4E_3jXgWln7bDxQZjwF3w/exec';
   // Buttons like "Donate" jump to the form with the matching request type chosen
   document.querySelectorAll('[data-form-type]').forEach(function (link) {
     link.addEventListener('click', function () {
@@ -394,10 +400,27 @@
       return;
     }
     var f = form.elements;
-    var subject = f.type.value + ' | ' + f.name.value + (f.organisation.value ? ' (' + f.organisation.value + ')' : '');
-    var body = f.message.value + '\n\n' + f.name.value + '\n' + (f.organisation.value ? f.organisation.value + '\n' : '') + f.email.value;
-    status.textContent = STATUS[current].opening;
-    window.location.href = 'mailto:info@convoyconnect.nl?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    if (!FORM_ENDPOINT) {
+      var subject = f.type.value + ' | ' + f.name.value + (f.organisation.value ? ' (' + f.organisation.value + ')' : '');
+      var body = f.message.value + '\n\n' + f.name.value + '\n' + (f.organisation.value ? f.organisation.value + '\n' : '') + f.email.value;
+      status.textContent = STATUS[current].opening;
+      window.location.href = 'mailto:info@convoyconnect.nl?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      return;
+    }
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    status.textContent = STATUS[current].sending;
+    var data = new URLSearchParams();
+    ['name', 'organisation', 'email', 'type', 'message', 'website'].forEach(function (k) { data.append(k, f[k].value); });
+    fetch(FORM_ENDPOINT, { method: 'POST', body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.fout || 'failed');
+        status.textContent = STATUS[current].sent;
+        form.reset();
+      })
+      .catch(function () { status.textContent = STATUS[current].failed; })
+      .then(function () { button.disabled = false; });
   });
 
   // ---------- Video hero: scroll position picks the frame ----------

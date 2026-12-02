@@ -441,6 +441,8 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; }
 .field__optional { font-weight: 400; color: var(--on-navy-muted); }
+/* Spam trap: invisible to people and screen readers, only bots fill it in */
+.field--trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .field input, .field select, .field textarea {
   font: inherit; font-size: 1rem; color: var(--navy); background: var(--white);
   border: 2px solid transparent; border-radius: var(--radius); padding: 12px 14px; min-height: 48px; width: 100%;
