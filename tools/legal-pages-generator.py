@@ -198,8 +198,8 @@ def page(lang):
   <title>{ui['title']} | Convoy Connect</title>
   <meta name="description" content="{ui['desc']}">
 {alternates}
-  <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=5">
-  <link rel="icon" type="image/png" href="logo/favicon.png?v=5">
+  <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=6">
+  <link rel="icon" type="image/png" href="logo/favicon.png?v=6">
   <link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
