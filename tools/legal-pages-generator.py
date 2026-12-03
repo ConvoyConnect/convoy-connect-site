@@ -10,7 +10,7 @@ Update it before anything new starts (donations, shipments, a newsletter, analyt
 import os, sys
 OUT = sys.argv[1]
 
-UPDATED = {'nl': '2 december 2026', 'en': '2 December 2026', 'fr': '2 décembre 2026'}
+UPDATED = {'nl': '3 december 2026', 'en': '3 December 2026', 'fr': '3 décembre 2026'}
 SLUG = {'nl': 'privacyverklaring.html', 'en': 'privacy-statement.html', 'fr': 'declaration-de-confidentialite.html'}
 LANGNAME = {'nl': 'Nederlands', 'en': 'English', 'fr': 'Français'}
 
@@ -41,7 +41,12 @@ BODY['nl'] = f'''
       <p>Als u ons mailt, belt of het contactformulier op deze website gebruikt, verwerken wij de gegevens die u ons daarbij geeft: uw naam, de naam van uw organisatie, uw e-mailadres of telefoonnummer, het onderwerp dat u kiest en de inhoud van uw bericht. Het contactformulier stuurt uw bericht via Google Apps Script als e-mail naar onze mailbox. Apps Script is een onderdeel van onze Google Workspace. Het formulier slaat zelf niets op.</p>
       <p><strong>Doel en grondslag.</strong> Wij gebruiken deze gegevens om uw vraag of aanbod te beantwoorden en, als u dat wilt, een samenwerking voor te bereiden. Biedt u goederen aan waarvoor nog geen vraag is, dan noteren wij uw aanbod. Komt er later een passende vraag, dan nemen wij contact met u op. Dat doen wij op basis van ons gerechtvaardigd belang (artikel 6, lid 1, onder f, AVG): wij willen vragen en aanbiedingen van zorginstellingen, leveranciers, logistieke partners, hulporganisaties en donateurs kunnen afhandelen om het doel van de stichting te bereiken. U kunt bij ons opvragen hoe wij dit belang hebben afgewogen tegen uw privacy.</p>
       <p><strong>Verplicht?</strong> U bent niet verplicht ons gegevens te geven. Zonder e-mailadres of telefoonnummer kunnen wij u alleen niet antwoorden.</p>
-      <p><strong>Bewaartermijn.</strong> Wij verwijderen uw e-mails, berichten en contactgegevens uiterlijk één jaar na ons laatste contact met u.</p>
+      <p><strong>Bewaartermijn.</strong> Hoe lang wij uw gegevens bewaren, hangt af van waarover ons contact gaat:</p>
+      <ul>
+        <li>Stelt u een vraag, dan verwijderen wij uw e-mails, berichten en contactgegevens uiterlijk één jaar na ons laatste contact met u.</li>
+        <li>Biedt u goederen aan waarvoor nog geen vraag is, dan bewaren wij uw aanbod en contactgegevens uiterlijk twee jaar na ons laatste contact met u. Komt er in die tijd geen passende vraag, dan verwijderen wij ze.</li>
+        <li>Werken wij samen aan een zending, dan bewaren wij uw contactgegevens tot zeven jaar na die zending. Zo lang bewaren wij ook de stukken van elke zending.</li>
+      </ul>
       <p><strong>Ontvanger.</strong> Onze e-mail en het contactformulier lopen via Google Workspace. Ook de lijst waarin wij aanbod en contactpersonen bijhouden, staat in onze Google Workspace. Google verwerkt de e-mails in onze opdracht, op basis van een verwerkersovereenkomst. Google kan de e-mails ook buiten de Europese Economische Ruimte (EER) verwerken, onder meer in de Verenigde Staten. Voor de Verenigde Staten geldt het adequaatheidsbesluit van de Europese Commissie voor het EU-VS Data Privacy Framework, waaronder Google LLC is gecertificeerd. Voor andere landen buiten de EER zonder adequaatheidsbesluit gelden de standaardcontractbepalingen van de Europese Commissie. Die standaardcontractbepalingen maken deel uit van de <a href="{GOOGLE_TERMS}" rel="noopener">verwerkersvoorwaarden van Google</a>.</p>
 
       <h2>Als wij u benaderen</h2>
@@ -49,7 +54,12 @@ BODY['nl'] = f'''
       <p><strong>Bron.</strong> Wij hebben deze gegevens van de website van uw organisatie, een openbare bron, of van iemand uit ons netwerk die u als contactpersoon heeft genoemd. Op uw verzoek vertellen wij u van wie.</p>
       <p><strong>Hoe wij u benaderen.</strong> Wij bellen uw organisatie of mailen naar een adres dat uw organisatie bekendmaakt voor aanbod of donaties. Bij het eerste contact wijzen wij u op deze privacyverklaring en op uw recht van bezwaar.</p>
       <p><strong>Doel en grondslag.</strong> Wij gebruiken deze gegevens om te vragen of uw organisatie apparatuur heeft die een hulporganisatie nodig heeft. Als u dat wilt, bereiden wij daarna een samenwerking voor. Dat doen wij op basis van ons gerechtvaardigd belang (artikel 6, lid 1, onder f, AVG): wij willen voor elke vraag van een hulporganisatie passende apparatuur kunnen vinden. U kunt bij ons opvragen hoe wij dit belang hebben afgewogen tegen uw privacy.</p>
-      <p><strong>Bewaartermijn.</strong> Wij verwijderen uw gegevens uiterlijk één jaar na ons laatste contact met u. Maakt u bezwaar, dan benaderen wij u niet meer.</p>
+      <p><strong>Bewaartermijn.</strong> Hoe lang wij uw gegevens bewaren, hangt af van wat er na ons contact gebeurt:</p>
+      <ul>
+        <li>Komt er geen samenwerking, dan verwijderen wij uw gegevens uiterlijk twee jaar na ons laatste contact met u.</li>
+        <li>Werken wij samen aan een zending, dan bewaren wij uw contactgegevens tot zeven jaar na die zending.</li>
+        <li>Maakt u bezwaar, dan bewaren wij alleen uw naam en de naam van uw organisatie, zodat wij u niet opnieuw benaderen. De rest verwijderen wij.</li>
+      </ul>
       <p><strong>Ontvanger.</strong> Onze e-mail en de lijst waarin wij aanbod en contactpersonen bijhouden, staan in onze Google Workspace. Voor Google en de doorgifte buiten de EER geldt hetzelfde als hierboven bij ‘Als u contact met ons opneemt’.</p>
 
       <h2>Als u onze website bezoekt</h2>
@@ -82,7 +92,12 @@ BODY['en'] = f'''
       <p>When you email or call us, or use the contact form on this website, we process the information you give us: your name, the name of your organisation, your email address or phone number, the subject you choose and the content of your message. The contact form sends your message as an email to our mailbox through Google Apps Script, which is part of our Google Workspace. The form itself does not store anything.</p>
       <p><strong>Purpose and legal basis.</strong> We use this information to answer your question or offer and, if you wish, to prepare a collaboration. If you offer goods for which there is no request yet, we note your offer. If a matching request comes in later, we will contact you. We do so on the basis of our legitimate interest (Article 6(1)(f) GDPR): we want to be able to handle questions and offers from healthcare institutions, suppliers, logistics partners, aid organisations and donors in order to achieve the foundation’s purpose. You can ask us how we have balanced this interest against your privacy.</p>
       <p><strong>Required?</strong> You are not obliged to give us any information. Without an email address or phone number, however, we cannot reply to you.</p>
-      <p><strong>Retention period.</strong> We delete your emails, messages and contact details no later than one year after our last contact with you.</p>
+      <p><strong>Retention period.</strong> How long we keep your data depends on what our contact is about:</p>
+      <ul>
+        <li>If you ask a question, we delete your emails, messages and contact details no later than one year after our last contact with you.</li>
+        <li>If you offer goods for which there is no request yet, we keep your offer and contact details for no longer than two years after our last contact with you. If no matching request comes in during that time, we delete them.</li>
+        <li>If we work together on a shipment, we keep your contact details for up to seven years after that shipment. We keep the records of every shipment for the same period.</li>
+      </ul>
       <p><strong>Recipient.</strong> Our email and the contact form run on Google Workspace. The list in which we keep track of offers and contact persons is also stored in our Google Workspace. Google processes the emails on our behalf, under a data processing agreement. Google may also process the emails outside the European Economic Area (EEA), including in the United States. For the United States, the European Commission’s adequacy decision for the EU-U.S. Data Privacy Framework applies; Google LLC is certified under that framework. For other countries outside the EEA without an adequacy decision, the European Commission’s standard contractual clauses apply. Those standard contractual clauses form part of <a href="{GOOGLE_TERMS}" rel="noopener">Google’s data processing terms</a>.</p>
 
       <h2>When we approach you</h2>
@@ -90,7 +105,12 @@ BODY['en'] = f'''
       <p><strong>Source.</strong> We obtained this information from your organisation’s website, which is a publicly accessible source, or from someone in our network who named you as a contact person. On request, we will tell you who.</p>
       <p><strong>How we approach you.</strong> We call your organisation or email an address that your organisation publishes for offers or donations. When we first contact you, we point you to this privacy statement and to your right to object.</p>
       <p><strong>Purpose and legal basis.</strong> We use this information to ask whether your organisation has equipment that an aid organisation needs. If you wish, we then prepare a collaboration. We do so on the basis of our legitimate interest (Article 6(1)(f) GDPR): we want to be able to find suitable equipment for every request from an aid organisation. You can ask us how we have balanced this interest against your privacy.</p>
-      <p><strong>Retention period.</strong> We delete your data no later than one year after our last contact with you. If you object, we will not approach you again.</p>
+      <p><strong>Retention period.</strong> How long we keep your data depends on what happens after we contact you:</p>
+      <ul>
+        <li>If no collaboration follows, we delete your data no later than two years after our last contact with you.</li>
+        <li>If we work together on a shipment, we keep your contact details for up to seven years after that shipment.</li>
+        <li>If you object, we keep only your name and the name of your organisation, so that we do not approach you again. We delete everything else.</li>
+      </ul>
       <p><strong>Recipient.</strong> Our email and the list in which we keep track of offers and contact persons are stored in our Google Workspace. For Google and transfers outside the EEA, the same applies as described above under ‘When you contact us’.</p>
 
       <h2>When you visit our website</h2>
@@ -123,7 +143,12 @@ BODY['fr'] = f'''
       <p>Lorsque vous nous écrivez par e-mail, nous appelez ou utilisez le formulaire de contact de ce site, nous traitons les informations que vous nous communiquez : votre nom, le nom de votre organisation, votre adresse e-mail ou votre numéro de téléphone, le sujet que vous choisissez et le contenu de votre message. Le formulaire de contact envoie votre message par e-mail à notre messagerie via Google Apps Script, qui fait partie de notre Google Workspace. Le formulaire lui-même n’enregistre rien.</p>
       <p><strong>Finalité et base juridique.</strong> Nous utilisons ces informations pour répondre à votre question ou à votre offre et, si vous le souhaitez, pour préparer une collaboration. Si vous proposez des biens pour lesquels il n’existe pas encore de demande, nous notons votre offre. Si une demande correspondante arrive plus tard, nous reprenons contact avec vous. Nous le faisons sur la base de notre intérêt légitime (article 6, paragraphe 1, point f), du RGPD) : nous voulons pouvoir traiter les questions et les offres des établissements de santé, des fournisseurs, des partenaires logistiques, des organisations humanitaires et des donateurs afin de réaliser l’objet de la fondation. Vous pouvez nous demander comment nous avons mis en balance cet intérêt et le respect de votre vie privée.</p>
       <p><strong>Obligatoire ?</strong> Vous n’êtes pas obligé de nous communiquer des informations. Sans adresse e-mail ni numéro de téléphone, nous ne pouvons toutefois pas vous répondre.</p>
-      <p><strong>Durée de conservation.</strong> Nous supprimons vos e-mails, messages et coordonnées au plus tard un an après notre dernier contact avec vous.</p>
+      <p><strong>Durée de conservation.</strong> La durée pendant laquelle nous conservons vos données dépend de l’objet de notre contact :</p>
+      <ul>
+        <li>Si vous nous posez une question, nous supprimons vos e-mails, messages et coordonnées au plus tard un an après notre dernier contact avec vous.</li>
+        <li>Si vous proposez des biens pour lesquels il n’existe pas encore de demande, nous conservons votre offre et vos coordonnées au plus tard deux ans après notre dernier contact avec vous. Si aucune demande correspondante n’arrive pendant cette période, nous les supprimons.</li>
+        <li>Si nous collaborons à un envoi, nous conservons vos coordonnées jusqu’à sept ans après cet envoi. Nous conservons les documents de chaque envoi pendant la même durée.</li>
+      </ul>
       <p><strong>Destinataire.</strong> Notre messagerie et le formulaire de contact fonctionnent avec Google Workspace. La liste dans laquelle nous suivons les offres et les interlocuteurs est également hébergée dans notre Google Workspace. Google traite les e-mails pour notre compte, dans le cadre d’un contrat de sous-traitance. Google peut également traiter les e-mails en dehors de l’Espace économique européen (EEE), notamment aux États-Unis. Pour les États-Unis s’applique la décision d’adéquation de la Commission européenne relative au cadre de protection des données UE-États-Unis (EU-U.S. Data Privacy Framework), au titre duquel Google LLC est certifiée. Pour les autres pays situés hors de l’EEE qui ne font pas l’objet d’une décision d’adéquation, les clauses contractuelles types de la Commission européenne s’appliquent. Ces clauses contractuelles types font partie des <a href="{GOOGLE_TERMS}" rel="noopener">conditions de traitement des données de Google</a>.</p>
 
       <h2>Lorsque nous prenons contact avec vous</h2>
@@ -131,7 +156,12 @@ BODY['fr'] = f'''
       <p><strong>Source.</strong> Nous avons obtenu ces informations sur le site internet de votre organisation, une source accessible au public, ou auprès d’une personne de notre réseau qui vous a désigné comme interlocuteur. Sur demande, nous vous indiquons de qui il s’agit.</p>
       <p><strong>Comment nous vous contactons.</strong> Nous appelons votre organisation ou écrivons à une adresse que votre organisation publie pour les offres ou les dons. Lors du premier contact, nous attirons votre attention sur la présente déclaration et sur votre droit d’opposition.</p>
       <p><strong>Finalité et base juridique.</strong> Nous utilisons ces informations pour demander si votre organisation dispose d’un équipement dont une organisation humanitaire a besoin. Si vous le souhaitez, nous préparons ensuite une collaboration. Nous le faisons sur la base de notre intérêt légitime (article 6, paragraphe 1, point f), du RGPD) : nous voulons pouvoir trouver un équipement adapté pour chaque demande d’une organisation humanitaire. Vous pouvez nous demander comment nous avons mis en balance cet intérêt et le respect de votre vie privée.</p>
-      <p><strong>Durée de conservation.</strong> Nous supprimons vos données au plus tard un an après notre dernier contact avec vous. Si vous vous y opposez, nous ne vous contacterons plus.</p>
+      <p><strong>Durée de conservation.</strong> La durée pendant laquelle nous conservons vos données dépend de ce qui se passe après notre prise de contact :</p>
+      <ul>
+        <li>Si aucune collaboration ne s’ensuit, nous supprimons vos données au plus tard deux ans après notre dernier contact avec vous.</li>
+        <li>Si nous collaborons à un envoi, nous conservons vos coordonnées jusqu’à sept ans après cet envoi.</li>
+        <li>Si vous vous y opposez, nous conservons uniquement votre nom et celui de votre organisation, afin de ne plus vous contacter. Nous supprimons tout le reste.</li>
+      </ul>
       <p><strong>Destinataire.</strong> Notre messagerie et la liste dans laquelle nous suivons les offres et les interlocuteurs sont hébergées dans notre Google Workspace. Pour Google et les transferts hors de l’EEE, les informations données plus haut sous « Lorsque vous nous contactez » s’appliquent.</p>
 
       <h2>Lorsque vous visitez notre site</h2>
