@@ -242,7 +242,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 /* Video hero: a tall section whose stage stays pinned while scrolling scrubs the footage */
 .vhero { position: relative; height: 300vh; background: var(--navy); }
 .vhero__stage {
-  position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+  position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); height: calc(100dvh - var(--header-h));
   overflow: hidden; color: var(--white);
 }
 .vhero__canvas, .vhero__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
