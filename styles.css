@@ -318,7 +318,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 }
 .route__label--a { left: 28%; top: 7%; }
 .route__label--mid { right: 31%; top: 45%; text-align: right; max-width: 170px; }
-.route__label--b { right: 40%; bottom: 2%; }
+.route__label--b { right: 37%; bottom: 2%; }
 .route__label--b strong { color: var(--red-deep); }
 
 /* Scroll-linked mode: stops and labels light up as the line reaches them */
@@ -525,7 +525,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   .route__label--a { left: 32%; top: 1%; }
   /* Keep the middle label in the free space left of the curve (it swings left below the middle node) */
   .route__label--mid { top: 43%; right: 33%; max-width: 180px; }
-  .route__label--b { right: 41%; bottom: -3%; }
+  .route__label--b { right: 38%; bottom: -3%; }
   .hero__actions .btn { width: 100%; }
 }
 
