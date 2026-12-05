@@ -318,7 +318,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 }
 .route__label--a { left: 28%; top: 7%; }
 .route__label--mid { right: 31%; top: 45%; text-align: right; max-width: 170px; }
-.route__label--b { right: 40%; bottom: 2%; text-align: right; }
+.route__label--b { right: 40%; bottom: 2%; }
 .route__label--b strong { color: var(--red-deep); }
 
 /* Scroll-linked mode: stops and labels light up as the line reaches them */
