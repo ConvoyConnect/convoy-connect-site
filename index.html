@@ -1,61 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
+  <!-- Built by tools/build-pages.js from tools/home-template.html and tools/translations.js: edit those, not this file -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Convoy Connect | Humanitarian logistics matchmaker</title>
-  <meta name="description" content="Stichting Convoy Connect connects surplus medical equipment from Rotterdam with humanitarian organisations, and arranges and funds the transport in between.">
+  <title>Convoy Connect | Overtollige medische apparatuur voor humanitaire hulp</title>
+  <meta name="description" content="Stichting Convoy Connect koppelt overtollige medische apparatuur uit Rotterdam aan humanitaire organisaties. Wij regelen en financieren het transport daartussen.">
   <link rel="canonical" href="https://convoyconnect.nl/">
+  <link rel="alternate" hreflang="en" href="https://convoyconnect.nl/en/">
+  <link rel="alternate" hreflang="fr" href="https://convoyconnect.nl/fr/">
+  <link rel="alternate" hreflang="nl" href="https://convoyconnect.nl/">
+  <link rel="alternate" hreflang="x-default" href="https://convoyconnect.nl/en/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Convoy Connect">
   <meta property="og:url" content="https://convoyconnect.nl/">
-  <meta property="og:title" content="Convoy Connect | Humanitarian logistics matchmaker">
-  <meta property="og:description" content="Surplus medical equipment from Rotterdam, connected with aid organisations in Sudan. We arrange and fund the transport in between.">
+  <meta property="og:title" content="Convoy Connect | Overtollige medische apparatuur voor humanitaire hulp">
+  <meta property="og:description" content="Overtollige medische apparatuur uit Rotterdam voor hulporganisaties in Soedan. Wij regelen en financieren het transport daartussen.">
   <meta property="og:image" content="https://convoyconnect.nl/share.jpg?v=6">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Convoy Connect: The supplies exist. The route doesn't.">
-  <meta property="og:locale" content="en_GB">
-  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=6">
-  <link rel="icon" type="image/png" href="logo/favicon.png?v=6">
-  <link rel="apple-touch-icon" href="logo/favicon.png?v=6">
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg?v=6">
+  <link rel="icon" type="image/png" href="/logo/favicon.png?v=6">
+  <link rel="apple-touch-icon" href="/logo/favicon.png?v=6">
+  <link rel="stylesheet" href="/styles.css?v=27">
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Naar de inhoud</a>
 
   <header class="site-header" id="top">
     <div class="container site-header__inner">
-      <a href="./" class="brand" aria-label="Convoy Connect, reload the homepage">
+      <a href="/" class="brand" aria-label="Convoy Connect, reload the homepage">
         <picture>
-          <source media="(max-width: 499px)" srcset="logo/mark.svg?v=5" width="378" height="235">
-          <img src="logo/logo.svg?v=5" alt="Convoy Connect" width="1326" height="224">
+          <source media="(max-width: 499px)" srcset="/logo/mark.svg?v=5" width="378" height="235">
+          <img src="/logo/logo.svg?v=5" alt="Convoy Connect" width="1326" height="224">
         </picture>
       </a>
       <div class="lang-menu">
         <button type="button" class="lang-menu__btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-list">
-          <span class="sr-only">Language: </span><span class="lang-menu__current">EN</span>
+          <span class="sr-only">Language: </span><span class="lang-menu__current">NL</span>
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
         </button>
         <ul class="lang-menu__list" id="lang-list" hidden>
-          <li><button type="button" class="lang__btn" data-lang="en" lang="en" aria-pressed="true">English</button></li>
-          <li><button type="button" class="lang__btn" data-lang="fr" lang="fr" aria-pressed="false">Français</button></li>
-          <li><button type="button" class="lang__btn" data-lang="nl" lang="nl" aria-pressed="false">Nederlands</button></li>
+          <li><a class="lang__btn" href="/en/" hreflang="en" lang="en">English</a></li>
+          <li><a class="lang__btn" href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a class="lang__btn" href="/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a></li>
         </ul>
       </div>
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__list">
-          <li><a href="#mission" data-i18n="nav.mission">Mission</a></li>
-          <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+          <li><a href="#mission" data-i18n="nav.mission">Missie</a></li>
+          <li><a href="#how" data-i18n="nav.how">Werkwijze</a></li>
           <li><a href="#pilot" data-i18n="nav.pilot">Pilot</a></li>
-          <li><a href="#why" data-i18n="nav.why">Why this works</a></li>
+          <li><a href="#why" data-i18n="nav.why">Waarom het werkt</a></li>
         </ul>
       </nav>
-      <a href="#contact" class="btn btn--red site-header__cta" data-form-type="3"><svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span data-i18n="nav.donate">Donate</span></a>
+      <a href="#contact" class="btn btn--red site-header__cta" data-form-type="3"><svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span data-i18n="nav.donate">Doneer</span></a>
       <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
         <span class="sr-only" data-i18n="nav.menu">Menu</span>
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -68,22 +73,22 @@
     <section class="vhero is-static" aria-labelledby="vhero-title">
       <div class="vhero__stage">
         <canvas class="vhero__canvas" aria-hidden="true"></canvas>
-        <img class="vhero__poster" src="hero/hero-000.webp" alt="" width="1280" height="720" fetchpriority="high">
+        <img class="vhero__poster" src="/hero/hero-000.webp" alt="" width="1280" height="720" fetchpriority="high">
         <div class="vhero__shade" aria-hidden="true"></div>
 
         <div class="container vhero__panels">
           <div class="vhero__panel" data-from="0" data-to="0.46">
             <h1 class="vhero__title" id="vhero-title">
-              <span class="vhero__bold" data-i18n="hero.bold">War in Sudan</span>
+              <span class="vhero__bold" data-i18n="hero.bold">Oorlog in Soedan</span>
             </h1>
-            <p class="vhero__lead" data-i18n="hero.intro">Over 33 million people in Sudan need aid and 13 million have fled. Clinics are closing while usable equipment is written off here. The supplies exist; the route doesn't.</p>
-            <p class="vhero__cue" data-i18n="hero.cue">Scroll to follow the journey</p>
+            <p class="vhero__lead" data-i18n="hero.intro">Ruim 33 miljoen mensen in Soedan hebben hulp nodig en 13 miljoen zijn op de vlucht. Zorgposten sluiten, terwijl in Nederland bruikbare medische apparatuur wordt afgeschreven. Niet de spullen ontbreken, maar de weg ernaartoe.</p>
+            <p class="vhero__cue" data-i18n="hero.cue">Scroll om de reis te volgen</p>
           </div>
           <div class="vhero__panel" data-from="0.54" data-to="1.01">
-            <p class="vhero__statement" data-i18n="hero.s3">With your donation, we pay for freight, customs and storage, so medical aid arrives in Sudan.</p>
+            <p class="vhero__statement" data-i18n="hero.s3">Met uw donatie betalen we vracht, douane en opslag, zodat medische hulp in Soedan aankomt.</p>
             <div class="hero__actions">
-              <a href="#contact" class="btn btn--red" data-i18n="hero.cta1">Offer equipment or cargo space</a>
-              <a href="#how" class="btn btn--light" data-i18n="hero.cta2">See how it works</a>
+              <a href="#contact" class="btn btn--red" data-i18n="hero.cta1">Bied apparatuur of vrachtruimte aan</a>
+              <a href="#how" class="btn btn--light" data-i18n="hero.cta2">Bekijk de werkwijze</a>
             </div>
           </div>
         </div>
@@ -96,8 +101,8 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <h2 class="hero__title" data-i18n="hero.routeTitle">From point A to point B.</h2>
-          <p class="hero__lead" data-i18n="hero.lead">Convoy Connect links surplus medical equipment from the Netherlands with humanitarian organisations, and arranges and funds the transport between them.</p>
+          <h2 class="hero__title" data-i18n="hero.routeTitle">Van punt A naar punt B.</h2>
+          <p class="hero__lead" data-i18n="hero.lead">Convoy Connect koppelt overtollige medische apparatuur uit Nederland aan humanitaire organisaties. Wij regelen en financieren het transport daartussen.</p>
         </div>
 
         <figure class="route" aria-labelledby="route-caption">
@@ -109,27 +114,27 @@
             <g class="route__node route__node--b"><circle cx="300" cy="410" r="11"/><circle cx="300" cy="410" r="22" class="route__halo"/></g>
           </svg>
           <div class="route__label route__label--a">
-            <strong data-i18n="route.aTitle">The Netherlands</strong>
-            <span data-i18n="route.a">Point A: surplus at a Dutch hospital, supplier or port company</span>
+            <strong data-i18n="route.aTitle">Nederland</strong>
+            <span data-i18n="route.a">Punt A: overschot bij een Nederlands ziekenhuis, leverancier of havenbedrijf</span>
           </div>
           <div class="route__label route__label--mid">
-            <strong data-i18n="route.midTitle">Freight, customs, storage</strong>
-            <span data-i18n="route.mid">Arranged and paid for by us</span>
+            <strong data-i18n="route.midTitle">Vracht, douane, opslag</strong>
+            <span data-i18n="route.mid">Door ons geregeld en betaald</span>
           </div>
           <div class="route__label route__label--b">
             <strong>Port Sudan</strong>
-            <span data-i18n="route.b">Point B: the cargo door of an aid partner</span>
+            <span data-i18n="route.b">Punt B: de vrachtdeur van een hulppartner</span>
           </div>
-          <figcaption id="route-caption" class="sr-only" data-i18n="route.caption">Route from the Netherlands to Port Sudan. Convoy Connect arranges freight, customs and storage between the two points.</figcaption>
+          <figcaption id="route-caption" class="sr-only" data-i18n="route.caption">Route van Nederland naar Port Sudan. Convoy Connect regelt vracht, douane en opslag tussen beide punten.</figcaption>
         </figure>
       </div>
 
       <div class="container">
         <article class="feature-card">
-          <p class="feature-card__kicker" data-i18n="feature.kicker">Now preparing</p>
-          <h2 class="feature-card__title" data-i18n="feature.title">Our first shipment: surplus medical equipment for Sudan</h2>
-          <p data-i18n="feature.body">Humanitarian healthcare in Sudan is severely underfunded. In October 2026 the WHO had received only 23% of its emergency appeal for Sudan. Health facilities face shortages of medical equipment.</p>
-          <a href="#pilot" class="feature-card__link" data-i18n="feature.link">Read about the pilot</a>
+          <p class="feature-card__kicker" data-i18n="feature.kicker">In voorbereiding</p>
+          <h2 class="feature-card__title" data-i18n="feature.title">Onze eerste zending: overtollige medische apparatuur voor Soedan</h2>
+          <p data-i18n="feature.body">De humanitaire gezondheidszorg in Soedan is zwaar ondergefinancierd. In oktober 2026 had de WHO pas 23% van haar noodoproep voor Soedan binnen. Zorginstellingen kampen met tekorten aan medische apparatuur.</p>
+          <a href="#pilot" class="feature-card__link" data-i18n="feature.link">Lees over de pilot</a>
         </article>
       </div>
     </section>
@@ -138,11 +143,11 @@
     <section class="section" id="mission">
       <div class="container split">
         <div>
-          <h2 class="h2" data-i18n="mission.title">The bottleneck isn't goods. It's logistics.</h2>
+          <h2 class="h2" data-i18n="mission.title">Het knelpunt zijn niet de goederen, maar de logistiek.</h2>
         </div>
         <div class="prose">
-          <p data-i18n="mission.p1">European hospitals, wholesalers and port companies regularly write off usable surplus stock. Meanwhile, aid organisations with a concrete need lack the means to pay for transport, which sometimes costs more than the goods themselves.</p>
-          <p data-i18n="mission.p2">Freight capacity, customs clearance, coordination with the right receiving party and funding for the journey: that link is where aid gets stuck. That link is our focus.</p>
+          <p data-i18n="mission.p1">Europese ziekenhuizen, groothandels en havenbedrijven schrijven regelmatig bruikbare voorraad af. Tegelijkertijd missen hulporganisaties met een concrete vraag de middelen om het transport te betalen, dat soms duurder is dan de goederen zelf.</p>
+          <p data-i18n="mission.p2">Vrachtcapaciteit, douaneafhandeling, afstemming met de juiste ontvangende partij en financiering van de reis: in die schakel loopt hulp vast. Op die schakel richten wij ons.</p>
         </div>
       </div>
     </section>
@@ -150,53 +155,53 @@
     <!-- Audiences (tabs, like the reference's service tabs) -->
     <section class="section section--fog" id="who">
       <div class="container">
-        <h2 class="h2" data-i18n="who.title">One point of contact for both sides</h2>
-        <p class="section__intro" data-i18n="who.intro">Companies with surplus rarely ship to a crisis zone themselves: it takes time, money and knowledge of sanctions and export rules. Aid organisations often can't fund the transport. We take over exactly that middle piece.</p>
+        <h2 class="h2" data-i18n="who.title">Eén aanspreekpunt voor beide kanten</h2>
+        <p class="section__intro" data-i18n="who.intro">Bedrijven met overschot versturen zelden zelf een zending naar een crisisgebied: dat kost tijd, geld en kennis van sanctie- en exportregels. Hulporganisaties kunnen het transport vaak niet betalen. Wij nemen precies dat tussenstuk over.</p>
 
         <div class="tabs">
           <div class="tabs__list" role="tablist" aria-label="Who we work with">
-            <button type="button" role="tab" id="tab-supply" aria-controls="panel-supply" aria-selected="true" data-i18n="who.tab1">Hospitals &amp; suppliers</button>
-            <button type="button" role="tab" id="tab-port" aria-controls="panel-port" aria-selected="false" tabindex="-1" data-i18n="who.tab2">Port &amp; logistics companies</button>
-            <button type="button" role="tab" id="tab-aid" aria-controls="panel-aid" aria-selected="false" tabindex="-1" data-i18n="who.tab3">Aid organisations</button>
-            <button type="button" role="tab" id="tab-donor" aria-controls="panel-donor" aria-selected="false" tabindex="-1" data-i18n="who.tab4">Donors</button>
+            <button type="button" role="tab" id="tab-supply" aria-controls="panel-supply" aria-selected="true" data-i18n="who.tab1">Ziekenhuizen &amp; leveranciers</button>
+            <button type="button" role="tab" id="tab-port" aria-controls="panel-port" aria-selected="false" tabindex="-1" data-i18n="who.tab2">Haven- &amp; logistieke bedrijven</button>
+            <button type="button" role="tab" id="tab-aid" aria-controls="panel-aid" aria-selected="false" tabindex="-1" data-i18n="who.tab3">Hulporganisaties</button>
+            <button type="button" role="tab" id="tab-donor" aria-controls="panel-donor" aria-selected="false" tabindex="-1" data-i18n="who.tab4">Donateurs</button>
           </div>
 
           <div class="tabs__panel" role="tabpanel" id="panel-supply" aria-labelledby="tab-supply">
             <div class="panel">
-              <h3 data-i18n="who.p1Title">You have usable medical equipment you'd otherwise write off</h3>
+              <h3 data-i18n="who.p1Title">U heeft bruikbare medische apparatuur die anders wordt afgeschreven</h3>
               <ul class="checklist">
-                <li data-i18n="who.p1a">We note what you have and contact you as soon as an aid organisation asks for it</li>
-                <li data-i18n="who.p1b">Before anything ships, we check that it works, is complete and may be exported</li>
-                <li data-i18n="who.p1c">We arrange collection, paperwork and freight at no cost to you</li>
+                <li data-i18n="who.p1a">Wij noteren wat u heeft en benaderen u zodra een hulporganisatie erom vraagt</li>
+                <li data-i18n="who.p1b">Voordat iets wordt verstuurd, controleren we of het werkt, compleet is en geëxporteerd mag worden</li>
+                <li data-i18n="who.p1c">Wij regelen ophalen, documenten en vracht, zonder kosten voor u</li>
               </ul>
             </div>
           </div>
           <div class="tabs__panel" role="tabpanel" id="panel-port" aria-labelledby="tab-port" hidden>
             <div class="panel">
-              <h3 data-i18n="who.p2Title">You have unused cargo space, storage or customs capacity</h3>
+              <h3 data-i18n="who.p2Title">U heeft onbenutte vrachtruimte, opslag of douanecapaciteit</h3>
               <ul class="checklist">
-                <li data-i18n="who.p2a">Contribute freight space, storage or customs handling in kind instead of invoicing</li>
-                <li data-i18n="who.p2b">Help bring medical aid where it is needed most</li>
+                <li data-i18n="who.p2a">Draag vrachtruimte, opslag of douaneafhandeling bij in natura in plaats van op factuur</li>
+                <li data-i18n="who.p2b">Help mee om medische hulp te brengen waar die het hardst nodig is</li>
               </ul>
             </div>
           </div>
           <div class="tabs__panel" role="tabpanel" id="panel-aid" aria-labelledby="tab-aid" hidden>
             <div class="panel">
-              <h3 data-i18n="who.p3Title">You're an organisation with a concrete need</h3>
+              <h3 data-i18n="who.p3Title">U bent een organisatie met een concrete behoefte</h3>
               <ul class="checklist">
-                <li data-i18n="who.p3a">Tell us what equipment you need; supply follows real demand, not the other way round</li>
-                <li data-i18n="who.p3b">We cover freight, customs documents and storage up to your cargo door</li>
-                <li data-i18n="who.p3c">We only send equipment that has been tested and is proven to work</li>
+                <li data-i18n="who.p3a">Geef aan welke apparatuur u nodig heeft; het aanbod volgt de echte vraag, niet andersom</li>
+                <li data-i18n="who.p3b">Wij dekken vracht, douanedocumenten en opslag tot aan uw vrachtdeur</li>
+                <li data-i18n="who.p3c">We versturen alleen apparatuur die getest is en aantoonbaar werkt</li>
               </ul>
             </div>
           </div>
           <div class="tabs__panel" role="tabpanel" id="panel-donor" aria-labelledby="tab-donor" hidden>
             <div class="panel">
-              <h3 data-i18n="who.p4Title">You want your gift to move aid that already exists</h3>
+              <h3 data-i18n="who.p4Title">U wilt dat uw gift hulp verplaatst die al bestaat</h3>
               <ul class="checklist">
-                <li data-i18n="who.p4a">Your donation pays for freight, customs and storage, so medical aid arrives where it is needed most</li>
-                <li data-i18n="who.p4b">Every shipment is documented, from the first request to confirmed arrival</li>
-                <li data-i18n="who.p4c">We will apply for ANBI status so gifts become tax-deductible</li>
+                <li data-i18n="who.p4a">Met uw donatie betalen we vracht, douane en opslag, zodat medische hulp aankomt waar die het hardst nodig is</li>
+                <li data-i18n="who.p4b">Elke zending wordt gedocumenteerd, van de eerste vraag tot bevestigde aankomst</li>
+                <li data-i18n="who.p4c">We gaan de ANBI-status aanvragen, zodat giften fiscaal aftrekbaar worden</li>
               </ul>
             </div>
           </div>
@@ -207,28 +212,28 @@
     <!-- Process -->
     <section class="section" id="how">
       <div class="container">
-        <h2 class="h2" data-i18n="how.title">Five steps, every shipment</h2>
-        <p class="section__intro" data-i18n="how.intro">We arrange and fund transport from point A to point B. We carefully document every step.</p>
+        <h2 class="h2" data-i18n="how.title">Vijf stappen, bij elke zending</h2>
+        <p class="section__intro" data-i18n="how.intro">We regelen en financieren het transport van punt A naar punt B. Elke stap documenteren we zorgvuldig.</p>
         <ol class="steps">
           <li class="step">
-            <h3 data-i18n="how.s1t">Receive &amp; check the request</h3>
-            <p data-i18n="how.s1">An aid organisation asks for specific equipment. We check whether the goods or anyone involved fall under sanctions or export restrictions.</p>
+            <h3 data-i18n="how.s1t">Vraag ontvangen en toetsen</h3>
+            <p data-i18n="how.s1">Een hulporganisatie vraagt om specifieke apparatuur. We controleren of goederen of betrokken partijen onder sancties of exportbeperkingen vallen.</p>
           </li>
           <li class="step">
-            <h3 data-i18n="how.s2t">Find equipment</h3>
-            <p data-i18n="how.s2">We look specifically for suitable equipment at hospitals, suppliers and other organisations with surplus medical equipment.</p>
+            <h3 data-i18n="how.s2t">Aanbod zoeken</h3>
+            <p data-i18n="how.s2">We zoeken gericht naar passende apparatuur bij ziekenhuizen, leveranciers en andere organisaties met overtollige medische apparatuur.</p>
           </li>
           <li class="step">
-            <h3 data-i18n="how.s3t">Check the match</h3>
-            <p data-i18n="how.s3">We check that the equipment is tested, works and is complete.</p>
+            <h3 data-i18n="how.s3t">Match controleren</h3>
+            <p data-i18n="how.s3">We controleren of de apparatuur getest is, werkt en compleet is.</p>
           </li>
           <li class="step">
-            <h3 data-i18n="how.s4t">Ship</h3>
-            <p data-i18n="how.s4">We arrange transport and customs. We pay the costs from donations or sponsorship.</p>
+            <h3 data-i18n="how.s4t">Verzenden</h3>
+            <p data-i18n="how.s4">Wij regelen het vervoer en de douane. De kosten betalen we uit donaties of sponsoring.</p>
           </li>
           <li class="step">
-            <h3 data-i18n="how.s5t">Arrival &amp; follow-up</h3>
-            <p data-i18n="how.s5">After arrival at the partner, we report how donations were spent, evaluate what can be improved and check six months later how the goods are being used.</p>
+            <h3 data-i18n="how.s5t">Aankomst en nazorg</h3>
+            <p data-i18n="how.s5">Na aankomst bij de partner rapporteren we waaraan donaties zijn besteed, evalueren we wat beter kan en gaan we zes maanden later na hoe de goederen worden gebruikt.</p>
           </li>
         </ol>
       </div>
@@ -252,24 +257,24 @@
     <section class="section section--navy" id="boundaries">
       <div class="container split">
         <div>
-          <h2 class="h2" data-i18n="bound.title">Specialists in the missing link</h2>
-          <p class="section__intro" data-i18n="bound.intro">We focus on the logistics between supply and demand, so medical aid ends up where it's needed most.</p>
+          <h2 class="h2" data-i18n="bound.title">Specialist in de ontbrekende schakel</h2>
+          <p class="section__intro" data-i18n="bound.intro">We richten ons op de logistiek tussen aanbod en vraag, zodat medische hulp terechtkomt waar die het hardst nodig is.</p>
         </div>
         <div class="do-dont">
           <div>
-            <h3 data-i18n="bound.doTitle">What we do</h3>
+            <h3 data-i18n="bound.doTitle">Wat we wél doen</h3>
             <ul class="checklist checklist--light">
-              <li data-i18n="bound.do1">Collect concrete requests from aid organisations</li>
-              <li data-i18n="bound.do2">Then search Dutch companies for matching surplus stock and spare capacity</li>
-              <li data-i18n="bound.do3">Fund freight, customs and storage through donations and sponsorship</li>
+              <li data-i18n="bound.do1">Concrete vraag van hulporganisaties ophalen</li>
+              <li data-i18n="bound.do2">Daarvoor gericht zoeken naar overtollige voorraad en restcapaciteit bij Nederlandse bedrijven</li>
+              <li data-i18n="bound.do3">Vracht, douane en opslag financieren via donaties en sponsoring</li>
             </ul>
           </div>
           <div>
-            <h3 data-i18n="bound.dontTitle">What we don't do</h3>
+            <h3 data-i18n="bound.dontTitle">Wat we niet doen</h3>
             <ul class="crosslist">
-              <li data-i18n="bound.dont4">Ship goods without a concrete request; the partner always confirms in writing what is needed</li>
-              <li data-i18n="bound.dont5">Supply goods for military use; any sign of it stops the shipment</li>
-              <li data-i18n="bound.dont3">Deliver directly to beneficiaries; our role stops at a partner's cargo door</li>
+              <li data-i18n="bound.dont4">Goederen versturen zonder concrete vraag; de partner bevestigt altijd vooraf schriftelijk wat nodig is</li>
+              <li data-i18n="bound.dont5">Leveren voor militair gebruik; bij elke aanwijzing daarvoor stopt de zending</li>
+              <li data-i18n="bound.dont3">Direct afleveren aan begunstigden; onze rol stopt bij de vrachtdeur van een partner</li>
             </ul>
           </div>
         </div>
@@ -280,20 +285,20 @@
     <section class="section" id="pilot">
       <div class="container split">
         <div>
-          <h2 class="h2" data-i18n="pilot.title">Why we start with one pilot</h2>
+          <h2 class="h2" data-i18n="pilot.title">Waarom we beginnen met één pilot</h2>
           <div class="prose">
-            <p data-i18n="pilot.p1">Aid organisations receive many well-meant offers that don't match what is actually needed. With us, a shipment only goes ahead once an aid organisation confirms it needs exactly these goods. We only send equipment that has been tested and proven to work, check every shipment against sanctions and export rules in advance, and only ship once the transport is paid for.</p>
-            <p data-i18n="pilot.p2">With one carefully documented pilot, we want to show that this approach works. We follow the shipment from collection to arrival and record every step: the checks, the costs and the lead times. Only once the first shipment has demonstrably arrived do we scale up.</p>
+            <p data-i18n="pilot.p1">Hulporganisaties krijgen veel goedbedoelde aanbiedingen die niet aansluiten op wat er echt nodig is. Bij ons gaat een zending pas door als een hulporganisatie bevestigt dat ze precies deze goederen nodig heeft. We versturen alleen apparatuur die getest is en aantoonbaar werkt. Elke zending toetsen we vooraf op sancties en exportregels. We vertrekken pas als het transport betaald is.</p>
+            <p data-i18n="pilot.p2">Met één zorgvuldig gedocumenteerde pilot willen we laten zien dat die aanpak werkt. We volgen de zending van ophalen tot aankomst en leggen elke stap vast: de controles, de kosten en de doorlooptijden. Pas als de eerste zending aantoonbaar is aangekomen, schalen we op.</p>
           </div>
         </div>
         <div class="criteria">
-          <h3 data-i18n="pilot.critTitle">We call it a success when</h3>
+          <h3 data-i18n="pilot.critTitle">Het is een succes als</h3>
           <ul class="checklist">
-            <li data-i18n="pilot.c1">The shipment demonstrably arrives at the intended recipient</li>
-            <li data-i18n="pilot.c2">The process is documented and repeatable: checklist, contacts, lead times</li>
-            <li data-i18n="pilot.c3">Our check after six months shows the equipment is still in use</li>
+            <li data-i18n="pilot.c1">De zending aantoonbaar aankomt bij de beoogde ontvanger</li>
+            <li data-i18n="pilot.c2">Het proces gedocumenteerd en herhaalbaar is: checklist, contactpersonen, doorlooptijden</li>
+            <li data-i18n="pilot.c3">Bij onze controle na zes maanden blijkt dat de apparatuur nog steeds wordt gebruikt</li>
           </ul>
-          <p class="criteria__note" data-i18n="pilot.note">We never start a shipment without the transport costs covered in advance.</p>
+          <p class="criteria__note" data-i18n="pilot.note">We starten nooit een zending zonder dat de transportkosten vooraf gedekt zijn.</p>
         </div>
       </div>
     </section>
@@ -301,23 +306,23 @@
     <!-- Why it works / benchmarks -->
     <section class="section section--fog" id="why">
       <div class="container">
-        <h2 class="h2" data-i18n="why.title">The matchmaker model already works elsewhere</h2>
-        <p class="section__intro" data-i18n="why.intro">We're new, but the model isn't. Two international organisations show what it can do at scale.</p>
+        <h2 class="h2" data-i18n="why.title">Het matchmaker-model werkt elders al</h2>
+        <p class="section__intro" data-i18n="why.intro">Wij zijn nieuw, het model niet. Twee internationale organisaties laten zien wat het op schaal kan.</p>
         <div class="proof">
           <article class="proof__item">
             <p class="proof__figure" data-count="86" data-suffix="M">86M</p>
             <h3>Airlink</h3>
-            <p data-i18n="why.airlink">Pools available air freight capacity and surplus stock for more than 300 verified aid organisations, without owning a fleet. This is how Airlink has reached 86 million people.</p>
+            <p data-i18n="why.airlink">Bundelt beschikbare luchtvrachtcapaciteit en overtollige voorraad voor meer dan 300 geverifieerde hulporganisaties, zonder eigen vloot. Zo bereikte Airlink 86 miljoen mensen.</p>
           </article>
           <article class="proof__item">
             <p class="proof__figure" data-count="121">121</p>
             <h3>MedShare</h3>
-            <p data-i18n="why.medshare">Redistributes surplus medical supplies to healthcare facilities in 121 countries. Receiving facilities order exactly what they need, so donated equipment doesn't go unused.</p>
+            <p data-i18n="why.medshare">Herverdeelt overtollige medische middelen naar zorginstellingen in 121 landen. Ontvangers bestellen precies wat ze nodig hebben, zodat gedoneerde apparatuur niet ongebruikt blijft liggen.</p>
           </article>
           <article class="proof__item proof__item--accent">
             <p class="proof__figure" data-count="1">1</p>
             <h3 data-i18n="why.usTitle">Convoy Connect</h3>
-            <p data-i18n="why.us">Brings that model to the Netherlands, starting with one well-documented shipment to Sudan.</p>
+            <p data-i18n="why.us">Brengt dat model naar Nederland, te beginnen met één goed gedocumenteerde zending naar Soedan.</p>
           </article>
         </div>
       </div>
@@ -327,48 +332,48 @@
     <section class="section section--navy" id="contact">
       <div class="container split">
         <div>
-          <h2 class="h2" data-i18n="contact.title">Have equipment, cargo space or questions?</h2>
-          <p class="section__intro" data-i18n="contact.intro">Tell us what you can offer or what you need. We'll get back to you within a few working days.</p>
+          <h2 class="h2" data-i18n="contact.title">Apparatuur, vrachtruimte of vragen?</h2>
+          <p class="section__intro" data-i18n="contact.intro">Vertel ons wat u kunt aanbieden of nodig heeft. We reageren binnen enkele werkdagen.</p>
           <p class="contact__direct"><a href="mailto:info@convoyconnect.nl">info@convoyconnect.nl</a></p>
         </div>
 
         <form class="form" id="contact-form" novalidate>
           <div class="field">
-            <label for="f-name" data-i18n="form.name">Name</label>
+            <label for="f-name" data-i18n="form.name">Naam</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" data-i18n="form.nameErr" hidden>Enter your name so we know who to reply to.</p>
+            <p class="field__error" id="f-name-err" data-i18n="form.nameErr" hidden>Vul uw naam in, zodat we weten wie we antwoorden.</p>
           </div>
           <div class="field">
-            <label for="f-org"><span data-i18n="form.org">Organisation</span> <span class="field__optional" data-i18n="form.optional">(optional)</span></label>
+            <label for="f-org"><span data-i18n="form.org">Organisatie</span> <span class="field__optional" data-i18n="form.optional">(optioneel)</span></label>
             <input id="f-org" name="organisation" type="text" autocomplete="organization">
           </div>
           <div class="field">
-            <label for="f-email" data-i18n="form.email">Email</label>
+            <label for="f-email" data-i18n="form.email">E-mail</label>
             <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" data-i18n="form.emailErr" hidden>Enter an email address.</p>
+            <p class="field__error" id="f-email-err" data-i18n="form.emailErr" hidden>Vul een e-mailadres in.</p>
           </div>
           <div class="field">
-            <label for="f-type" data-i18n="form.type">I'd like to</label>
+            <label for="f-type" data-i18n="form.type">Ik wil graag</label>
             <select id="f-type" name="type">
-              <option data-i18n="form.t1">Offer medical equipment</option>
-              <option data-i18n="form.t2">Offer cargo space, storage or customs handling</option>
-              <option data-i18n="form.t3">Report a need as an aid organisation</option>
-              <option data-i18n="form.t4">Donate or sponsor a shipment</option>
-              <option data-i18n="form.t5">Ask something else</option>
+              <option data-i18n="form.t1">Medische apparatuur aanbieden</option>
+              <option data-i18n="form.t2">Vrachtruimte, opslag of douaneafhandeling aanbieden</option>
+              <option data-i18n="form.t3">Een behoefte melden als hulporganisatie</option>
+              <option data-i18n="form.t4">Doneren of een zending sponsoren</option>
+              <option data-i18n="form.t5">Iets anders vragen</option>
             </select>
           </div>
           <div class="field">
-            <label for="f-msg" data-i18n="form.msg">Message</label>
+            <label for="f-msg" data-i18n="form.msg">Bericht</label>
             <textarea id="f-msg" name="message" rows="5" required aria-describedby="f-msg-err"></textarea>
-            <p class="field__error" id="f-msg-err" data-i18n="form.msgErr" hidden>Add a short message describing what you can offer or need.</p>
+            <p class="field__error" id="f-msg-err" data-i18n="form.msgErr" hidden>Beschrijf kort wat u kunt aanbieden of nodig heeft.</p>
           </div>
           <div class="field field--trap" aria-hidden="true">
             <label for="f-website">Website</label>
             <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <button type="submit" class="btn btn--red" data-i18n="form.submit">Send message</button>
+          <button type="submit" class="btn btn--red" data-i18n="form.submit">Bericht versturen</button>
           <p class="form__status" role="status" aria-live="polite"></p>
-          <p class="form__privacy"><span data-i18n="form.privacyPre">How we handle your details:</span> <a href="privacy-statement.html" data-href-en="privacy-statement.html" data-href-nl="privacyverklaring.html" data-href-fr="declaration-de-confidentialite.html" data-i18n="form.privacyLink">privacy statement</a></p>
+          <p class="form__privacy"><span data-i18n="form.privacyPre">Zo gaan we met uw gegevens om:</span> <a href="/privacyverklaring.html" data-i18n="form.privacyLink">privacyverklaring</a></p>
         </form>
       </div>
     </section>
@@ -376,22 +381,22 @@
 
   <footer class="site-footer">
     <div class="container site-footer__top">
-      <img class="site-footer__logo" src="logo/logo-white.svg" alt="Convoy Connect" width="1326" height="224" loading="lazy">
-      <p class="site-footer__tagline" data-i18n="footer.tagline">What is surplus here is life-saving there.</p>
+      <img class="site-footer__logo" src="/logo/logo-white.svg" alt="Convoy Connect" width="1326" height="224" loading="lazy">
+      <p class="site-footer__tagline" data-i18n="footer.tagline">Wat hier overbodig is, is daar levensreddend.</p>
     </div>
     <div class="container site-footer__grid">
       <div class="site-footer__about">
-        <h2 class="site-footer__heading" data-i18n="footer.aboutTitle">About us</h2>
-        <p data-i18n="footer.about">Stichting Convoy Connect is a Rotterdam foundation in formation that brokers logistics between surplus medical equipment and humanitarian organisations.</p>
+        <h2 class="site-footer__heading" data-i18n="footer.aboutTitle">Over ons</h2>
+        <p data-i18n="footer.about">Stichting Convoy Connect is een Rotterdamse stichting in oprichting die logistiek bemiddelt tussen overtollige medische apparatuur en humanitaire organisaties.</p>
       </div>
       <nav aria-labelledby="footer-nav-title">
-        <h2 class="site-footer__heading" id="footer-nav-title" data-i18n="footer.nav">Navigate</h2>
+        <h2 class="site-footer__heading" id="footer-nav-title" data-i18n="footer.nav">Navigatie</h2>
         <ul>
-          <li><a href="#mission" data-i18n="nav.mission">Mission</a></li>
-          <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+          <li><a href="#mission" data-i18n="nav.mission">Missie</a></li>
+          <li><a href="#how" data-i18n="nav.how">Werkwijze</a></li>
           <li><a href="#pilot" data-i18n="nav.pilot">Pilot</a></li>
-          <li><a href="#why" data-i18n="nav.why">Why this works</a></li>
-          <li><a href="#contact" data-i18n="nav.cta">Get involved</a></li>
+          <li><a href="#why" data-i18n="nav.why">Waarom het werkt</a></li>
+          <li><a href="#contact" data-i18n="nav.cta">Doe mee</a></li>
         </ul>
       </nav>
       <div>
@@ -399,25 +404,25 @@
         <ul>
           <li><a href="mailto:info@convoyconnect.nl">info@convoyconnect.nl</a></li>
           <li><a href="tel:+31624546910">+31 6 24546910</a></li>
-          <li>Coolhaven 222C<br>3024 AN Rotterdam<br><span data-i18n="footer.nl">the Netherlands</span></li>
+          <li>Coolhaven 222C<br>3024 AN Rotterdam<br><span data-i18n="footer.nl">Nederland</span></li>
         </ul>
       </div>
       <div>
-        <h2 class="site-footer__heading" data-i18n="footer.details">Foundation details</h2>
+        <h2 class="site-footer__heading" data-i18n="footer.details">Stichtingsgegevens</h2>
         <ul>
-          <li data-i18n="footer.kvk">Chamber of Commerce (KvK): pending</li>
-          <li data-i18n="footer.anbi">ANBI status: to follow</li>
+          <li data-i18n="footer.kvk">KvK-nummer: volgt</li>
+          <li data-i18n="footer.anbi">ANBI-status: volgt</li>
         </ul>
       </div>
     </div>
     <div class="container site-footer__bottom">
       <p>&copy; <span id="year">2026</span> Stichting Convoy Connect</p>
       <ul class="site-footer__legal">
-        <li><a href="privacy-statement.html" data-href-en="privacy-statement.html" data-href-nl="privacyverklaring.html" data-href-fr="declaration-de-confidentialite.html" data-i18n="footer.privacy">Privacy statement</a></li>
+        <li><a href="/privacyverklaring.html" data-i18n="footer.privacy">Privacyverklaring</a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="main.js?v=52"></script>
+  <script src="/main.js?v=53"></script>
 </body>
 </html>

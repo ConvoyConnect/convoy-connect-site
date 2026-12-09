@@ -177,7 +177,8 @@ a { color: inherit; }
   background: none; border: 0; border-radius: var(--radius); cursor: pointer;
 }
 .lang__btn:hover { background: var(--fog); }
-.lang__btn[aria-pressed="true"] { color: var(--red-deep); }
+.lang__btn { text-decoration: none; }
+.lang__btn[aria-current="page"] { color: var(--red-deep); }
 
 /* Header */
 .site-header {
