@@ -202,9 +202,9 @@ def page(lang):
   <title>{ui['title']} | Convoy Connect</title>
   <meta name="description" content="{ui['desc']}">
 {alternates}
-  <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=6">
-  <link rel="icon" type="image/png" href="logo/favicon.png?v=6">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=7">
+  <link rel="icon" type="image/png" href="logo/favicon.png?v=7">
+  <link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
   <a class="skip-link" href="#main">{ui['skip']}</a>
@@ -212,8 +212,8 @@ def page(lang):
     <div class="container site-header__inner">
       <a href="{HOME[lang]}" class="brand" aria-label="{ui['brand']}">
         <picture>
-          <source media="(max-width: 499px)" srcset="logo/mark.svg?v=5" width="378" height="235">
-          <img src="logo/logo.svg?v=5" alt="Convoy Connect" width="1326" height="224">
+          <source media="(max-width: 499px)" srcset="logo/mark.svg?v=6" width="378" height="235">
+          <img src="logo/logo.svg?v=6" alt="Convoy Connect" width="1326" height="224">
         </picture>
       </a>
       <a href="{HOME[lang]}" class="legal-back">{ui['home']}</a>
