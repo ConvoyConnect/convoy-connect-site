@@ -454,6 +454,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .field [aria-invalid="true"] { border-color: #F2867C; }
 .field__error { color: #FFC4BE; font-size: 0.95rem; }
 .form .btn { justify-self: start; }
+.form .btn--red:hover { background: var(--stone); color: var(--white); }
 .form__status { min-height: 1.5em; color: var(--on-navy-muted); }
 .form__privacy { font-size: var(--step--1); color: var(--on-navy-muted); }
 .form__privacy a { color: var(--white); text-underline-offset: 3px; }
