@@ -278,7 +278,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 }
 .vhero__cue { margin-top: var(--space-4); display: inline-flex; align-items: center; gap: 12px; font-weight: 600; color: var(--on-navy-muted); }
 .vhero__cue::after {
-  content: ""; width: 2px; height: 36px; background: linear-gradient(var(--stone), transparent);
+  content: ""; width: 2px; height: 36px; background: linear-gradient(var(--red), transparent);
   animation: cue 1.8s var(--ease) infinite;
 }
 @keyframes cue { 0% { transform: translateY(-8px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
@@ -438,7 +438,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 
 /* Contact form */
 .contact__direct { margin-top: var(--space-4); font-size: var(--step-2); font-weight: 800; font-variation-settings: "wdth" var(--wide); overflow-wrap: anywhere; }
-.contact__direct a { text-decoration-color: var(--stone); text-underline-offset: 6px; text-decoration-thickness: 3px; }
+.contact__direct a { text-decoration-color: var(--red); text-underline-offset: 6px; text-decoration-thickness: 3px; }
 .form { display: grid; gap: var(--space-3); background: var(--navy-2); padding: var(--space-4); border-radius: var(--radius); }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; }
