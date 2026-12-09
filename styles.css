@@ -278,7 +278,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 }
 .vhero__cue { margin-top: var(--space-4); display: inline-flex; align-items: center; gap: 12px; font-weight: 600; color: var(--on-navy-muted); }
 .vhero__cue::after {
-  content: ""; width: 2px; height: 36px; background: linear-gradient(var(--red), transparent);
+  content: ""; width: 2px; height: 36px; background: linear-gradient(var(--stone), transparent);
   animation: cue 1.8s var(--ease) infinite;
 }
 @keyframes cue { 0% { transform: translateY(-8px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
@@ -423,7 +423,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   #pilot .criteria { grid-column: 2; grid-row: 2; }
 }
 .criteria h3 { font-size: var(--step-1); margin-bottom: var(--space-3); }
-.criteria__note { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); font-weight: 600; }
+.criteria__note { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 2px solid var(--stone); font-weight: 600; }
 
 /* Proof */
 .proof { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
@@ -438,7 +438,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 
 /* Contact form */
 .contact__direct { margin-top: var(--space-4); font-size: var(--step-2); font-weight: 800; font-variation-settings: "wdth" var(--wide); overflow-wrap: anywhere; }
-.contact__direct a { text-decoration-color: var(--red); text-underline-offset: 6px; text-decoration-thickness: 3px; }
+.contact__direct a { text-decoration-color: var(--stone); text-underline-offset: 6px; text-decoration-thickness: 3px; }
 .form { display: grid; gap: var(--space-3); background: var(--navy-2); padding: var(--space-4); border-radius: var(--radius); }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; }
@@ -462,7 +462,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .site-footer { background: #173655; color: var(--on-navy-muted); padding-top: var(--space-5); font-size: 0.975rem; }
 .site-footer__top {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
-  padding-bottom: var(--space-4); margin-bottom: var(--space-5); border-bottom: 1px solid rgba(255,255,255,.12);
+  padding-bottom: var(--space-4); margin-bottom: var(--space-5); border-bottom: 2px solid var(--stone);
 }
 .site-footer__logo { height: 48px; width: auto; }
 .site-footer__tagline {
