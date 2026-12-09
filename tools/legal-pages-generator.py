@@ -186,6 +186,10 @@ BODY['fr'] = f'''
       <p>Vous avez le droit d’introduire une réclamation auprès d’une autorité de contrôle. Aux Pays-Bas, il s’agit de l’<a href="{AP['fr']}" rel="noopener">Autoriteit Persoonsgegevens (autorité néerlandaise de protection des données)</a>.</p>'''
 
 
+# Homepage of each language (built by tools/build-pages.js)
+HOME = {'nl': '/', 'en': '/en/', 'fr': '/fr/'}
+
+
 def page(lang):
     ui = UI[lang]
     others = ' · '.join(f'<a href="{SLUG[o]}" lang="{o}" hreflang="{o}">{LANGNAME[o]}</a>' for o in ('en', 'fr', 'nl') if o != lang)
@@ -200,19 +204,19 @@ def page(lang):
 {alternates}
   <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=6">
   <link rel="icon" type="image/png" href="logo/favicon.png?v=6">
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
   <a class="skip-link" href="#main">{ui['skip']}</a>
   <header class="site-header legal-header">
     <div class="container site-header__inner">
-      <a href="index.html" class="brand" aria-label="{ui['brand']}">
+      <a href="{HOME[lang]}" class="brand" aria-label="{ui['brand']}">
         <picture>
           <source media="(max-width: 499px)" srcset="logo/mark.svg?v=5" width="378" height="235">
           <img src="logo/logo.svg?v=5" alt="Convoy Connect" width="1326" height="224">
         </picture>
       </a>
-      <a href="index.html" class="legal-back">{ui['home']}</a>
+      <a href="{HOME[lang]}" class="legal-back">{ui['home']}</a>
     </div>
   </header>
 
