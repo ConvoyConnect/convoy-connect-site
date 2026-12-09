@@ -66,10 +66,12 @@ L1, L2 = link(0, 0), link(DX, DY)
 CROSS_X, CROSS_Y = B - R + DX, B + R          # where link 2's left side crosses link 1's lower arm
 MARK_W, MARK_H = CXR + DX + R + MS/2, B + DY + R + MS/2
 def mark(c1, c2, uid='m'):
-    # link 2 passes over link 1 at the crossing: knock a gap out of link 1 there
-    return (f'<defs><mask id="{uid}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="600" height="400">'
+    # link 2 passes over link 1 at the crossing: knock a gap out of link 1 there.
+    # The gap is link 2 itself, drawn a little wider, so its edges follow link 2's curve.
+    return (f'<defs><clipPath id="{uid}c"><rect x="{CROSS_X-70}" y="{CROSS_Y-45}" width="140" height="90"/></clipPath>'
+            f'<mask id="{uid}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="600" height="400">'
             f'<rect x="-50" y="-50" width="600" height="400" fill="#fff"/>'
-            f'<path d="M{CROSS_X} {CROSS_Y-40}V{CROSS_Y+40}" stroke="#000" stroke-width="{MS+16}"/></mask></defs>'
+            f'<path d="{L2}" fill="none" stroke="#000" stroke-width="{MS+16}" clip-path="url(#{uid}c)"/></mask></defs>'
             f'<g fill="none" stroke-width="{MS}">'
             f'<path stroke="{c1}" d="{L1}" mask="url(#{uid})"/>'
             f'<path stroke="{c2}" d="{L2}"/>'
