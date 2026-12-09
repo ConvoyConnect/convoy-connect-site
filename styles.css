@@ -68,16 +68,15 @@
 
 /* Convoy Connect: tokens */
 :root {
-  --red: #EB2F33;          /* Scarlet Red: accents, lines, focus (4.2:1 on white, not for small text) */
-  --red-deep: #D42A2E;     /* Scarlet Red, a touch darker: 5.0:1 with white, so safe for text and buttons */
-  --navy: #03203D;         /* Egyptian Blue */
-  --navy-2: #0B2E52;
+  --red: #D42A2E;          /* logo red, the same red as the Doneer button */
+  --red-deep: #D42A2E;     /* same red: 5.0:1 with white, so safe for text and buttons */
+  --navy: #22507E;         /* Convoy blue */
+  --navy-2: #1C4167;
   --steel: #4F5D70;        /* secondary text, 6.6:1 on white */
   --fog: #EEF1F4;          /* cool section background */
   --line: #D5DBE3;
   --white: #FFFFFF;
   --on-navy-muted: #C9D8E8;
-  --stone: #639CC5;        /* Stone Blue: accents on dark blue only (5.5:1 on Egyptian Blue, 3.0:1 on white) */
 
   --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Barlow Condensed", "Archivo Narrow", "Arial Narrow", system-ui, sans-serif; /* bold headings, numbers, buttons */
@@ -169,7 +168,7 @@ a { color: inherit; }
 .lang-menu__list {
   position: absolute; top: calc(100% + 6px); left: 0; z-index: 50; min-width: 168px; padding: 6px;
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: 0 10px 28px rgba(3,32,61,.14);
+  box-shadow: 0 10px 28px rgba(23,54,85,.14);
 }
 .lang-menu__list[hidden] { display: none; }
 .lang__btn {
@@ -253,9 +252,9 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .vhero__shade {
   position: absolute; inset: 0; z-index: 2;
   background:
-    linear-gradient(90deg, rgba(3,32,61,.88) 0%, rgba(3,32,61,.7) 45%, rgba(3,32,61,.2) 85%),
-    linear-gradient(0deg, rgba(3,32,61,.6) 0%, rgba(3,32,61,0) 40%),
-    rgba(3,32,61,.2);
+    linear-gradient(90deg, rgba(23,54,85,.88) 0%, rgba(23,54,85,.7) 45%, rgba(23,54,85,.2) 85%),
+    linear-gradient(0deg, rgba(23,54,85,.6) 0%, rgba(23,54,85,0) 40%),
+    rgba(23,54,85,.2);
 }
 .vhero__panels { position: relative; z-index: 3; height: 100%; display: grid; align-items: center; transform: translateY(24px); }
 /* nudge the hero text slightly down and to the left of the content column */
@@ -276,7 +275,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   font-size: var(--step-3); line-height: 1.12; max-width: 26ch;
   font-variation-settings: "wdth" var(--wide); font-weight: 800;
 }
-.vhero__cue { margin-top: var(--space-4); display: inline-flex; align-items: center; gap: 12px; font-weight: 600; color: var(--stone); }
+.vhero__cue { margin-top: var(--space-4); display: inline-flex; align-items: center; gap: 12px; font-weight: 600; color: var(--on-navy-muted); }
 .vhero__cue::after {
   content: ""; width: 2px; height: 36px; background: linear-gradient(var(--red), transparent);
   animation: cue 1.8s var(--ease) infinite;
@@ -459,7 +458,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .form__privacy a { color: var(--white); text-underline-offset: 3px; }
 
 /* Footer: brand bar, four columns, bottom bar */
-.site-footer { background: #021629; color: var(--on-navy-muted); padding-top: var(--space-5); font-size: 0.975rem; }
+.site-footer { background: #173655; color: var(--on-navy-muted); padding-top: var(--space-5); font-size: 0.975rem; }
 .site-footer__top {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
   padding-bottom: var(--space-4); margin-bottom: var(--space-5); border-bottom: 1px solid rgba(255,255,255,.12);
