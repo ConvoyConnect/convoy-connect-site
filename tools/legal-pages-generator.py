@@ -204,7 +204,7 @@ def page(lang):
 {alternates}
   <link rel="icon" type="image/svg+xml" href="logo/favicon.svg?v=8">
   <link rel="icon" type="image/png" href="logo/favicon.png?v=8">
-  <link rel="stylesheet" href="styles.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
   <a class="skip-link" href="#main">{ui['skip']}</a>
