@@ -310,7 +310,8 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   stroke: var(--red); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 0;
 }
 .route__node circle { fill: var(--navy); }
-.route__node--b circle:first-child { fill: var(--red); }
+.route__node--b > circle:first-of-type { fill: var(--red); }
+.route__fan path { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .route__node--mid circle { fill: var(--white); stroke: var(--navy); stroke-width: 3; }
 .route__halo { fill: none !important; stroke: currentColor; stroke-width: 2; color: var(--navy); opacity: .2; }
 .route__node--b .route__halo { color: var(--red); opacity: .35; transition: opacity .3s var(--ease), transform .3s var(--ease); }
