@@ -411,6 +411,9 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 @media (min-width: 768px) { .do-dont { grid-template-columns: 1fr 1fr; gap: var(--space-4); } }
 .do-dont h3 { font-size: var(--step-1); margin-bottom: var(--space-3); }
 .crosslist li { color: var(--on-navy-muted); }
+.pledge { margin-top: var(--space-6); padding: var(--space-4) 0 var(--space-1) var(--space-4); border-left: 6px solid var(--red); }
+.pledge__title { font-size: var(--step-3); line-height: 1.05; color: var(--white); }
+.pledge__body { margin-top: var(--space-2); max-width: 62ch; color: var(--on-navy-muted); font-size: var(--step-1); line-height: 1.5; }
 
 /* Pilot */
 .criteria { background: var(--fog); padding: var(--space-4); border-radius: var(--radius); align-self: start; }
