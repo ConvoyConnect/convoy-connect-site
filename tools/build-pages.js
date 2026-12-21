@@ -25,12 +25,12 @@ const META = {
   nl: {
     title: 'Convoy Connect | Overtollige medische apparatuur voor humanitaire hulp',
     desc: 'Stichting Convoy Connect koppelt overtollige medische apparatuur uit Rotterdam aan humanitaire organisaties. Wij regelen en financieren het transport daartussen.',
-    ogDesc: 'Overtollige medische apparatuur uit Rotterdam voor hulporganisaties in Soedan. Wij regelen en financieren het transport daartussen.',
+    ogDesc: 'Overtollige medische apparatuur uit Rotterdam voor hulporganisaties in conflictgebieden. Wij regelen en financieren het transport daartussen.',
   },
   fr: {
     title: 'Convoy Connect | Matériel médical excédentaire pour l’aide humanitaire',
     desc: 'La Stichting Convoy Connect met en relation le matériel médical excédentaire de Rotterdam avec des organisations humanitaires. Nous organisons et finançons le transport entre les deux.',
-    ogDesc: 'Du matériel médical excédentaire de Rotterdam pour des organisations humanitaires au Soudan. Nous organisons et finançons le transport entre les deux.',
+    ogDesc: 'Du matériel médical excédentaire de Rotterdam pour des organisations humanitaires dans les zones de conflit. Nous organisons et finançons le transport entre les deux.',
   },
 };
 
