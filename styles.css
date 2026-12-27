@@ -122,7 +122,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
 
-.container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+/* up to 1440px wide screens the content is 1200px; on bigger screens it grows along, so the open space left and right stays at most 1/12 of the screen */
+.container { width: 100%; max-width: max(1200px, 83.333vw); margin-inline: auto; padding-inline: 20px; }
 @media (min-width: 768px) { .container { padding-inline: 32px; } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -154,7 +155,7 @@ a { color: inherit; }
 
 /* Header bars run wider than the content column: logo further left, menu further right */
 @media (prefers-reduced-motion: reduce) { .site-header__inner, .brand img { transition: none; } }
-/* the header uses the same .container width as the page, so logo and Donate line up with the content */
+.site-header .container { max-width: none; padding-inline: clamp(20px, 3.2vw, 48px); }
 
 /* Language dropdown, next to the logo */
 .lang-menu { position: relative; }
