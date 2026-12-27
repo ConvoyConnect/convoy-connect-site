@@ -155,7 +155,7 @@ a { color: inherit; }
 
 /* Header bars run wider than the content column: logo further left, menu further right */
 @media (prefers-reduced-motion: reduce) { .site-header__inner, .brand img { transition: none; } }
-.site-header .container { max-width: none; padding-inline: clamp(20px, 3.2vw, 48px); }
+/* the header uses the same .container width as the content, so logo and Donate line up with it on every screen */
 
 /* Language dropdown, next to the logo */
 .lang-menu { position: relative; }
@@ -216,7 +216,6 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   :root { --header-h-top: 80px; --header-h: 64px; }
   .site-header__inner { gap: 4px; }
   .site-header__inner > * { flex-shrink: 0; }
-  .site-header .container { padding-inline: 16px; }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; margin-left: 0; width: 44px; height: 44px; }
   .site-header__cta { margin-left: auto; min-height: 40px; padding: 8px 14px; font-size: 0.95rem; border-radius: 999px; }
   .site-header__cta .btn__icon { width: 16px; height: 16px; margin-right: 6px; }
