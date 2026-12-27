@@ -154,7 +154,7 @@ a { color: inherit; }
 
 /* Header bars run wider than the content column: logo further left, menu further right */
 @media (prefers-reduced-motion: reduce) { .site-header__inner, .brand img { transition: none; } }
-.site-header .container { max-width: 1440px; padding-inline: clamp(20px, 3.2vw, 48px); }
+/* the header uses the same .container width as the page, so logo and Donate line up with the content */
 
 /* Language dropdown, next to the logo */
 .lang-menu { position: relative; }
