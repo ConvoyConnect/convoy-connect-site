@@ -122,8 +122,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
 
-/* full width on every screen: the space left and right is 5% of the screen width, at least 20px */
-.container { width: 100%; margin-inline: auto; padding-inline: max(20px, 5vw); }
+/* full width on every screen: the space left and right is 7% of the screen width, at least 20px */
+.container { width: 100%; margin-inline: auto; padding-inline: max(20px, 7vw); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip-link { position: absolute; left: 16px; top: -60px; background: var(--navy); color: var(--white); padding: 10px 16px; z-index: 100; border-radius: var(--radius); }
