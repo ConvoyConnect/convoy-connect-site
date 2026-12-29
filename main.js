@@ -335,8 +335,55 @@
     // The line eases toward the scroll position instead of jumping to it,
     // so fast scrolls (big jumps per frame) still draw smoothly
     var routeGoal = routeProgress(), routeAt = routeGoal;
+    // The red line is a painted stroke: thick at the start, thinner further on,
+    // with a round start and an egg-shaped round front that moves while you scroll
+    var shape = route.querySelector('.route__shape');
+    var SEG = [[70,60, 70,160, 330,140, 330,240], [330,240, 330,340, 110,330, 300,410]];
+    var PTS = [];
+    SEG.forEach(function (s, k) {
+      for (var i = 0; i < 160; i++) {
+        var u = i / 160, v = 1 - u;
+        PTS.push([v*v*v*s[0] + 3*v*v*u*s[2] + 3*v*u*u*s[4] + u*u*u*s[6],
+                  v*v*v*s[1] + 3*v*v*u*s[3] + 3*v*u*u*s[5] + u*u*u*s[7]]);
+      }
+    });
+    PTS.push([300, 410]);
+    var LEN = [0];
+    for (var q = 1; q < PTS.length; q++) LEN.push(LEN[q-1] + Math.hypot(PTS[q][0]-PTS[q-1][0], PTS[q][1]-PTS[q-1][1]));
+    var TOTAL = LEN[LEN.length - 1];
+    function halfWidth(t) { return (7.4 * Math.pow(1 - t, 0.8) + 5.0 * t) / 2; }
+    function strokePath(p) {
+      if (p <= 0.002) return '';
+      var stop = p * TOTAL, pts = [];
+      for (var i = 0; i < PTS.length && LEN[i] < stop; i++) pts.push(PTS[i]);
+      var j = Math.min(pts.length, PTS.length - 1), f = (stop - LEN[j-1]) / ((LEN[j] - LEN[j-1]) || 1);
+      pts.push([PTS[j-1][0] + (PTS[j][0]-PTS[j-1][0]) * f, PTS[j-1][1] + (PTS[j][1]-PTS[j-1][1]) * f]);
+      if (pts.length < 2) return '';
+      var L = [], R = [], n = pts.length, d = 0, prev = pts[0];
+      for (var k = 0; k < n; k++) {
+        var a = pts[Math.max(0, k-1)], b = pts[Math.min(n-1, k+1)];
+        var dx = b[0]-a[0], dy = b[1]-a[1], m = Math.hypot(dx, dy) || 1;
+        d += Math.hypot(pts[k][0]-prev[0], pts[k][1]-prev[1]); prev = pts[k];
+        var h = halfWidth(d / TOTAL), nx = -dy/m*h, ny = dx/m*h;
+        L.push([pts[k][0]+nx, pts[k][1]+ny]); R.push([pts[k][0]-nx, pts[k][1]-ny]);
+      }
+      function cap(c, a, b, len) {
+        // half ellipse from a to b around c, reaching len beyond c along the stroke direction
+        var out = [], hx = (a[0]-b[0])/2, hy = (a[1]-b[1])/2, h = Math.hypot(hx, hy) || 1;
+        var tx = hy/h, ty = -hx/h;
+        for (var s = 1; s < 16; s++) {
+          var ang = Math.PI * s / 16;
+          out.push([c[0] + hx*Math.cos(ang) + tx*len*Math.sin(ang), c[1] + hy*Math.cos(ang) + ty*len*Math.sin(ang)]);
+        }
+        return out;
+      }
+      var end = pts[n-1], hEnd = Math.hypot(L[n-1][0]-R[n-1][0], L[n-1][1]-R[n-1][1]) / 2;
+      var all = L.concat(cap(end, L[n-1], R[n-1], hEnd * 1.9), R.reverse(), cap(pts[0], R[n-1], L[0], halfWidth(0)));
+      return 'M' + all.map(function (pt) { return pt[0].toFixed(1) + ' ' + pt[1].toFixed(1); }).join(' L') + 'Z';
+    }
     function paintRoute() {
       line.style.strokeDashoffset = (1 - routeAt).toFixed(4);
+      if (shape) shape.setAttribute('d', strokePath(routeAt));
       route.classList.toggle('reach-mid', routeAt > 0.5);
       route.classList.toggle('reach-b', routeAt > 0.97);
     }
