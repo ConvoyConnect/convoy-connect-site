@@ -458,7 +458,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .contact__direct a { text-decoration: none; position: relative; display: inline-block; }
 /* same painted brush stroke as the tabs and menu */
 .contact__direct a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -0.32em; height: 0.3em; max-height: 11px; min-height: 6px; pointer-events: none;
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.1em; height: 0.3em; max-height: 11px; min-height: 6px; pointer-events: none;
   background: var(--stroke) center / 100% 100% no-repeat;
 }
 /* the e-mail address always stays on one line: it shrinks to fit its column when needed */
