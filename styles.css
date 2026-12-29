@@ -350,6 +350,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .section--navy { background: var(--navy); color: var(--white); }
 .section--navy .section__intro { color: var(--on-navy-muted); }
 .h2 { font-size: var(--step-3); max-width: 20ch; }
+#why .h2 { max-width: 30ch; }
 .section__intro { margin-top: var(--space-2); max-width: 60ch; color: var(--steel); font-size: var(--step-1); line-height: 1.5; }
 .split { display: grid; gap: var(--space-4); }
 @media (min-width: 1024px) { .split { grid-template-columns: 5fr 7fr; gap: var(--space-6); } }
