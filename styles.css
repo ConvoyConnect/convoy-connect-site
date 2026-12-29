@@ -99,9 +99,9 @@
   --space-7: 7rem;
 
   --radius: 4px;
-  /* buttons and fields: a pill, as the Doneer button on a phone; surfaces: corners with the same curve as the C's in the header logo (outer radius about 18px) */
+  /* buttons and fields: a pill, as the Doneer button on a phone; surfaces: clearly rounded corners */
   --pill: 999px;
-  --radius-lg: 18px;
+  --radius-lg: 24px;
   --header-h: 76px;
   --header-h-top: 100px;
   --ease: cubic-bezier(.2, .7, .2, 1);
