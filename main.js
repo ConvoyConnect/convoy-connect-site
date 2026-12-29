@@ -351,7 +351,7 @@
     var LEN = [0];
     for (var q = 1; q < PTS.length; q++) LEN.push(LEN[q-1] + Math.hypot(PTS[q][0]-PTS[q-1][0], PTS[q][1]-PTS[q-1][1]));
     var TOTAL = LEN[LEN.length - 1];
-    function halfWidth(t) { return (7.4 * Math.pow(1 - t, 0.8) + 5.0 * t) / 2; }
+    function halfWidth(t) { return (7.4 * Math.pow(1 - t, 0.8) + 3.8 * t) / 2; }
     function strokePath(p) {
       if (p <= 0.002) return '';
       var stop = p * TOTAL, pts = [];
