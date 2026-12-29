@@ -327,6 +327,8 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .route__label--a { left: 28%; top: 7%; }
 .route__label--mid { right: 31%; top: 45%; text-align: right; max-width: 170px; }
 .route__label--b { right: 37%; bottom: 2%; }
+/* on laptops and larger, Nederland sits as far from point A as Conflictgebieden sits from point B */
+@media (min-width: 1024px) { .route__label--a { left: 42.6%; } }
 .route__label--b strong { color: var(--red-deep); }
 
 /* Scroll-linked mode: stops and labels light up as the line reaches them */
