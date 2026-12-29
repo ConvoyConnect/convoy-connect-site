@@ -538,9 +538,10 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 
 .section#how { position: relative; }
 /* Ship on the waterline between "how it works" and the navy section below */
-.shipline { position: absolute; left: 0; right: 0; bottom: -4px; height: 30px; overflow: hidden; pointer-events: none; }
-.shipline__ship { position: absolute; left: 0; bottom: 0; animation: sail 48s linear infinite; }
-@keyframes sail { from { transform: translateX(-80px); } to { transform: translateX(100vw); } }
+.shipline { position: absolute; left: 0; right: 0; bottom: -4px; height: 30px; overflow: hidden; pointer-events: none; contain: strict; }
+/* its own GPU layer, so the sailing keeps going smoothly while the page scrolls */
+.shipline__ship { position: absolute; left: 0; bottom: 0; animation: sail 48s linear infinite; will-change: transform; backface-visibility: hidden; }
+@keyframes sail { from { transform: translate3d(-80px, 0, 0); } to { transform: translate3d(100vw, 0, 0); } }
 
 @media (prefers-reduced-motion: reduce) {
   .shipline__ship { animation: none !important; transform: translateX(8vw); }
