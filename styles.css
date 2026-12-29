@@ -368,9 +368,9 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2.50 12.14L6.60 16.14A2.15 2.15 0 0 0 9.72 16.02L17.62 7.02A2.15 2.15 0 0 0 14.38 4.18L7.98 11.48L5.50 9.06A2.15 2.15 0 0 0 2.50 12.14Z' fill='none' stroke='%23D42A2E' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 .crosslist li::before {
-  border-radius: 50%; background-color: transparent; border: 2px solid var(--stone);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3 3 9' fill='none' stroke='%23639CC5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-size: 10px;
+  /* crosses: the same hollow, rounded outline style as the check marks, in Stone Blue, no circle */
+  background-color: transparent; background-size: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M13.04 10.00L16.05 13.01A2.15 2.15 0 0 1 13.01 16.05L10.00 13.04L6.99 16.05A2.15 2.15 0 0 1 3.95 13.01L6.96 10.00L3.95 6.99A2.15 2.15 0 0 1 6.99 3.95L10.00 6.96L13.01 3.95A2.15 2.15 0 0 1 16.05 6.99Z' fill='none' stroke='%23639CC5' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 .checklist--light li { color: var(--white); }
 
