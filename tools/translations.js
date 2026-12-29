@@ -180,7 +180,7 @@ var FR = {
     'how.s2': 'Nous recherchons de manière ciblée l’équipement adapté auprès d’hôpitaux, de fournisseurs et d’autres organisations disposant de matériel médical excédentaire.',
     'how.s3t': 'Contrôler la correspondance',
     'how.s3': 'Nous vérifions que l’équipement est testé, fonctionne et est complet.',
-    'how.s4t': 'Expédition',
+    'how.s4t': 'Expédier',
     'how.s4': 'Nous organisons le transport et la douane. Nous payons les frais grâce aux dons ou au parrainage.',
     'how.s5t': 'Arrivée et suivi',
     'how.s5': 'Après l’arrivée chez le partenaire, nous rendons compte de l’utilisation des dons, évaluons ce qui peut être amélioré et vérifions six mois plus tard comment le matériel est utilisé.',
