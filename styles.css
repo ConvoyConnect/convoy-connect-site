@@ -455,7 +455,12 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 
 /* Contact form */
 .contact__direct { margin-top: var(--space-4); font-size: var(--step-2); font-weight: 800; font-variation-settings: "wdth" var(--wide); overflow-wrap: anywhere; }
-.contact__direct a { text-decoration-color: var(--red); text-underline-offset: 6px; text-decoration-thickness: 3px; }
+.contact__direct a { text-decoration: none; position: relative; display: inline-block; }
+/* same painted brush stroke as the tabs and menu */
+.contact__direct a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.32em; height: 0.3em; max-height: 11px; min-height: 6px; pointer-events: none;
+  background: var(--stroke) center / 100% 100% no-repeat;
+}
 /* the e-mail address always stays on one line: it shrinks to fit its column when needed */
 .contact__direct { container-type: inline-size; overflow-wrap: normal; }
 .contact__direct a { white-space: nowrap; font-size: min(1em, 9.6cqi); }
