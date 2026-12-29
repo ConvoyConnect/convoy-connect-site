@@ -311,7 +311,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .route__path { fill: none; stroke: var(--stone); stroke-width: 3; stroke-dasharray: 0.012 0.012; }
 /* the red line is a painted brush stroke (thick start, thinner end, round ends); the masked path reveals it while scrolling */
 .route__path--live {
-  fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0;
+  fill: none; stroke: #fff; stroke-width: 7.8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0;
 }
 .route__paint path { fill: var(--red); }
 .route__paint polyline { fill: none; stroke: #fff; stroke-opacity: .3; stroke-width: .8; }
