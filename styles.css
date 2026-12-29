@@ -448,6 +448,9 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 /* Contact form */
 .contact__direct { margin-top: var(--space-4); font-size: var(--step-2); font-weight: 800; font-variation-settings: "wdth" var(--wide); overflow-wrap: anywhere; }
 .contact__direct a { text-decoration-color: var(--red); text-underline-offset: 6px; text-decoration-thickness: 3px; }
+/* the e-mail address always stays on one line: it shrinks to fit its column when needed */
+.contact__direct { container-type: inline-size; overflow-wrap: normal; }
+.contact__direct a { white-space: nowrap; font-size: min(1em, 9.6cqi); }
 .form { display: grid; gap: var(--space-3); background: var(--navy-2); padding: var(--space-4); border-radius: var(--radius-lg); }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; }
