@@ -73,7 +73,7 @@
   --navy: #22507E;         /* Convoy blue */
   --navy-2: #1C4167;
   --steel: #4F5D70;        /* secondary text, 6.6:1 on white */
-  --fog: #EEF1F4;          /* cool section background */
+  --pale: #DCE7F2;         /* IJsblauw: light section background */
   --line: #D5DBE3;
   --white: #FFFFFF;
   --on-navy-muted: #C9D8E8;
@@ -180,7 +180,7 @@ a { color: inherit; }
   font: inherit; font-size: 0.975rem; font-weight: 600; color: var(--navy);
   background: none; border: 0; border-radius: var(--pill); cursor: pointer;
 }
-.lang__btn:hover { background: var(--fog); }
+.lang__btn:hover { background: var(--pale); }
 .lang__btn { text-decoration: none; }
 .lang__btn[aria-current="page"] { color: var(--red-deep); }
 
@@ -228,7 +228,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   }
   .nav.is-open { display: block; }
   .nav__list { flex-direction: column; gap: 0; padding: var(--space-1) 20px var(--space-3); }
-  .nav__list a { display: block; padding: 14px 0; border-bottom: 1px solid var(--fog); background: none; }
+  .nav__list a { display: block; padding: 14px 0; border-bottom: 1px solid var(--pale); background: none; }
   .brand img { height: 34px; }
   .site-header.is-scrolled .brand img { height: 30px; }
 }
@@ -349,7 +349,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 /* Sections */
 .section { padding-block: var(--space-6); }
 @media (min-width: 1024px) { .section { padding-block: var(--space-7); } }
-.section--fog { background: var(--fog); }
+.section--pale { background: var(--pale); }
 .section--navy { background: var(--navy); color: var(--white); }
 .section--navy .section__intro { color: var(--on-navy-muted); }
 .h2 { font-size: var(--step-3); max-width: 20ch; }
@@ -422,7 +422,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .crosslist li { color: var(--on-navy-muted); }
 
 /* Pilot */
-.criteria { background: var(--fog); padding: var(--space-4); border-radius: var(--radius-lg); align-self: start; }
+.criteria { background: var(--pale); padding: var(--space-4); border-radius: var(--radius-lg); align-self: start; }
 /* Pilot on desktop: heading on its own row, so the criteria box lines up with the first paragraph */
 @media (min-width: 1024px) {
   #pilot .split { row-gap: var(--space-3); }
