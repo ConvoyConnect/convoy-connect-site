@@ -213,7 +213,7 @@ def page(lang):
       <a href="{HOME[lang]}" class="brand" aria-label="{ui['brand']}">
         <picture>
           <source media="(max-width: 499px)" srcset="logo/mark.svg?v=7" width="378" height="235">
-          <img src="logo/logo.svg?v=7" alt="Convoy Connect" width="1326" height="224">
+          <img src="logo/logo.svg?v=8" alt="Convoy Connect" width="1326" height="224">
         </picture>
       </a>
       <a href="{HOME[lang]}" class="legal-back">{ui['home']}</a>

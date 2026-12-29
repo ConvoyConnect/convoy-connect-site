@@ -2,7 +2,7 @@
 import sys, os
 OUT = sys.argv[1]
 NAVY, RED, WHITE = '#22507E', '#D42A2E', '#FFFFFF'
-S = 28          # letter stroke
+S = 30          # letter stroke
 h = S/2         # centerline inset
 G = 14          # letter gap
 LINE2 = 124     # second line offset
@@ -20,7 +20,11 @@ def Y(w):
     m = w/2; j = 56
     return w, (f'M0 0H{DG}L{m+DG/2} {j}H{m-DG/2}ZM{w-DG} 0H{w}L{m+DG/2} {j}H{m-DG/2}Z'
                f'M{m-DG/2} {j-2}H{m+DG/2}V100H{m-DG/2}Z'), 'fill'
-def E(w):  return w, f'M{h} -10V110M0 {h}H{w}M0 50H{w-21}M0 {100-h}H{w}'
+def E(w):
+    # drawn as filled bars: the middle bar is thinner where needed, so both openings stay EO wide
+    EO = 8; m = min(S, 100 - 2*S - 2*EO)
+    return w, (f'M0 0H{w}V{S}H0ZM0 {100-S}H{w}V100H0ZM0 0H{S}V100H0Z'
+               f'M0 {50-m/2}H{w-21}V{50+m/2}H0Z'), 'fill'
 def T(w):  return w, f'M0 {h}H{w}M{w/2} -10V110'
 PLUS = 'plus'
 
