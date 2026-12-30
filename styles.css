@@ -457,6 +457,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .tabs__panel[hidden] { display: none; }
 .panel { display: grid; gap: var(--space-3); }
 .panel h3 { font-size: var(--step-2); font-weight: 700; line-height: 1.2; max-width: 26ch; }
+.panel__text { max-width: 58ch; }
 @media (max-width: 1023px) {
   #tab-supply { order: 1; } #panel-supply { order: 2; } #tab-port { order: 3; } #panel-port { order: 4; }
   #tab-aid { order: 5; } #panel-aid { order: 6; } #tab-donor { order: 7; } #panel-donor { order: 8; }
