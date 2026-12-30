@@ -375,7 +375,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .route__label--mid strong { white-space: nowrap; }
 .route__label--b { right: 37%; bottom: 2%; }
 /* on laptops and larger, Nederland sits a little higher and close to point A */
-@media (min-width: 1024px) { .route__label--a { left: 36%; top: 3%; } }
+@media (min-width: 1024px) { .route__label--a { left: 32.7%; top: 3%; } .route__label--mid { right: 34.3%; } }
 .route__label--b strong { color: var(--red-deep); }
 
 /* Scroll-linked mode: stops and labels light up as the line reaches them */
