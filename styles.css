@@ -213,7 +213,7 @@ a { color: inherit; }
   font: inherit; font-size: 0.975rem; font-weight: 600; color: var(--ink);
   background: none; border: 0; border-radius: var(--pill); cursor: pointer;
 }
-.lang-menu__btn:hover, .lang-menu__btn[aria-expanded="true"] { color: var(--navy); }
+.lang-menu__btn:hover, .lang-menu__btn[aria-expanded="true"] { color: var(--ink); }
 .lang-menu__btn svg { transition: transform .2s var(--ease); }
 .lang-menu__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .lang-menu__list {
@@ -224,7 +224,7 @@ a { color: inherit; }
 .lang-menu__list[hidden] { display: none; }
 .lang__btn {
   display: block; width: 100%; text-align: left; padding: 10px 12px; min-height: 44px;
-  font: inherit; font-size: 0.975rem; font-weight: 600; color: var(--navy);
+  font: inherit; font-size: 0.975rem; font-weight: 600; color: var(--ink);
   background: none; border: 0; border-radius: var(--pill); cursor: pointer;
 }
 .lang__btn:hover { background: var(--fog); }
@@ -238,8 +238,6 @@ a { color: inherit; }
   transition: border-color .2s var(--ease);
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
-/* the header keeps its Convoy blue links; only running text is black */
-.site-header { color: var(--navy); }
 /* On the home page the header is fixed, with room reserved for its tall state,
    so shrinking it never moves the page (which would bounce the scroll back to the top). */
 #top.site-header { position: fixed; left: 0; right: 0; }
