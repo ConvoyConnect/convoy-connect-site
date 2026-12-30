@@ -120,7 +120,7 @@
   --navy-2: #1C4167;
   --ink: #000000;          /* all running text on white: pure black */
   --heading: var(--navy);  /* headings stay Convoy blue; dark blocks switch this to their own colour */
-  --subheading: var(--ink);  /* subheadings (h3, route labels) are black; dark blocks switch this too */
+  --subheading: var(--navy);  /* subheadings (h3, route labels) are blue like all Barlow text; dark blocks switch this too */
   --fog: #EEF1F4;          /* cool section background */
   --line: #D5DBE3;
   --white: #FFFFFF;
@@ -368,7 +368,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .route__node--b .route__halo { color: var(--red); opacity: .35; transition: opacity .3s var(--ease), transform .3s var(--ease); }
 .route__label { position: absolute; display: grid; gap: 2px; max-width: 220px; font-size: var(--step--1); line-height: 1.35; color: var(--ink); }
 .route__label strong {
-  color: var(--ink); font-size: 1.05rem; font-variation-settings: "wdth" var(--wide); font-weight: 800;
+  color: var(--navy); font-size: 1.05rem; font-variation-settings: "wdth" var(--wide); font-weight: 800;
 }
 .route__label--a { left: 28%; top: 7%; }
 .route__label--mid { right: 31%; top: 48%; text-align: left; max-width: 170px; }
