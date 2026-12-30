@@ -393,6 +393,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   padding: var(--space-4); border-radius: var(--radius-lg);
   display: grid; gap: var(--space-2); max-width: 760px;
 }
+.mission-band .feature-card { margin-top: 0; }
 .feature-card__kicker { font-weight: 600; opacity: .9; }
 .feature-card__title { font-size: var(--step-2); line-height: 1.15; }
 .feature-card p:not(.feature-card__kicker) { max-width: 60ch; }
