@@ -323,7 +323,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .vhero__panel:first-child { width: fit-content; }
 .vhero__bold { display: block; }
 .vhero__bold { font-weight: 850; font-variation-settings: "wdth" var(--wide); }
-.vhero__lead { margin-top: var(--space-3); font-size: clamp(1rem, 0.3rem + 1.25vw, 1.3125rem);   /* scales with the headline so the text keeps three lines on desktop */ line-height: 1.6; width: 0; min-width: 100%; color: rgba(255,255,255,.92); }
+.vhero__lead { margin-top: var(--space-3); font-size: clamp(1rem, 0.3rem + 1.25vw, 1.0625rem);   /* Poppins text is never larger than body text (step-0) */ line-height: 1.6; width: 0; min-width: 100%; color: rgba(255,255,255,.92); }
 .vhero__statement {
   font-size: var(--step-3); line-height: 1.12; max-width: 26ch;
   font-variation-settings: "wdth" var(--wide); font-weight: 800;
@@ -351,7 +351,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .hero__grid { display: grid; gap: var(--space-5); align-items: center; }
 @media (min-width: 1024px) { .hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-4); } }
 .hero__title { font-size: var(--step-3); line-height: 1.05; max-width: 15ch; font-variation-settings: "wdth" var(--wide); font-weight: 850; }
-.hero__lead { margin-top: var(--space-3); font-size: var(--step-1); color: var(--ink); max-width: 34em; }
+.hero__lead { margin-top: var(--space-3); font-size: var(--step-0); color: var(--ink); max-width: 34em; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-4); }
 
 /* Route diagram: the signature element */
@@ -408,11 +408,11 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .section--navy .section__intro { color: var(--on-navy-muted); }
 .h2 { font-size: var(--step-3); max-width: 20ch; }
 #why .h2 { max-width: 30ch; }
-.section__intro { margin-top: var(--space-2); max-width: 60ch; color: var(--ink); font-size: var(--step-1); line-height: 1.5; }
+.section__intro { margin-top: var(--space-2); max-width: 60ch; color: var(--ink); font-size: var(--step-0); line-height: 1.5; }
 .split { display: grid; gap: var(--space-4); }
 @media (min-width: 1024px) { .split { grid-template-columns: 5fr 7fr; gap: var(--space-6); } }
 .prose { display: grid; gap: var(--space-2); max-width: 62ch; }
-.prose p { font-size: var(--step-1); line-height: 1.6; }
+.prose p { font-size: var(--step-0); line-height: 1.6; }
 .split > div > .prose { margin-top: var(--space-3); }
 
 
