@@ -118,7 +118,8 @@
   --red-deep: #D42A2E;     /* same red: 5.0:1 with white, so safe for text and buttons */
   --navy: #22507E;         /* Convoy blue */
   --navy-2: #1C4167;
-  --steel: #4F5D70;        /* secondary text, 6.6:1 on white */
+  --ink: #000000;          /* all running text on white: pure black */
+  --heading: var(--navy);  /* headings stay Convoy blue; dark blocks switch this to their own colour */
   --fog: #EEF1F4;          /* cool section background */
   --line: #D5DBE3;
   --white: #FFFFFF;
@@ -160,7 +161,7 @@ body {
   font-family: var(--font);
   font-size: var(--step-0);
   line-height: 1.6;
-  color: var(--navy);
+  color: var(--ink);
   background: var(--white);
   font-variation-settings: "wdth" 100;
 }
@@ -209,7 +210,7 @@ a { color: inherit; }
 .lang-menu { position: relative; }
 .lang-menu__btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px;
-  font: inherit; font-size: 0.975rem; font-weight: 600; color: var(--steel);
+  font: inherit; font-size: 0.975rem; font-weight: 600; color: var(--ink);
   background: none; border: 0; border-radius: var(--pill); cursor: pointer;
 }
 .lang-menu__btn:hover, .lang-menu__btn[aria-expanded="true"] { color: var(--navy); }
@@ -237,6 +238,8 @@ a { color: inherit; }
   transition: border-color .2s var(--ease);
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
+/* the header keeps its Convoy blue links; only running text is black */
+.site-header { color: var(--navy); }
 /* On the home page the header is fixed, with room reserved for its tall state,
    so shrinking it never moves the page (which would bounce the scroll back to the top). */
 #top.site-header { position: fixed; left: 0; right: 0; }
@@ -348,7 +351,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .hero__grid { display: grid; gap: var(--space-5); align-items: center; }
 @media (min-width: 1024px) { .hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-4); } }
 .hero__title { font-size: var(--step-3); line-height: 1.05; max-width: 15ch; font-variation-settings: "wdth" var(--wide); font-weight: 850; }
-.hero__lead { margin-top: var(--space-3); font-size: var(--step-1); color: var(--steel); max-width: 34em; }
+.hero__lead { margin-top: var(--space-3); font-size: var(--step-1); color: var(--ink); max-width: 34em; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-4); }
 
 /* Route diagram: the signature element */
@@ -365,7 +368,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .route__node--mid circle { fill: var(--white); stroke: var(--navy); stroke-width: 3; }
 .route__halo { fill: none !important; stroke: currentColor; stroke-width: 2; color: var(--navy); opacity: .2; }
 .route__node--b .route__halo { color: var(--red); opacity: .35; transition: opacity .3s var(--ease), transform .3s var(--ease); }
-.route__label { position: absolute; display: grid; gap: 2px; max-width: 220px; font-size: var(--step--1); line-height: 1.35; color: var(--steel); }
+.route__label { position: absolute; display: grid; gap: 2px; max-width: 220px; font-size: var(--step--1); line-height: 1.35; color: var(--ink); }
 .route__label strong {
   color: var(--navy); font-size: 1.05rem; font-variation-settings: "wdth" var(--wide); font-weight: 800;
 }
@@ -405,7 +408,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .section--navy .section__intro { color: var(--on-navy-muted); }
 .h2 { font-size: var(--step-3); max-width: 20ch; }
 #why .h2 { max-width: 30ch; }
-.section__intro { margin-top: var(--space-2); max-width: 60ch; color: var(--steel); font-size: var(--step-1); line-height: 1.5; }
+.section__intro { margin-top: var(--space-2); max-width: 60ch; color: var(--ink); font-size: var(--step-1); line-height: 1.5; }
 .split { display: grid; gap: var(--space-4); }
 @media (min-width: 1024px) { .split { grid-template-columns: 5fr 7fr; gap: var(--space-6); } }
 .prose { display: grid; gap: var(--space-2); max-width: 62ch; }
@@ -433,7 +436,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .tabs { margin-top: var(--space-5); }
 .tabs__list { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--stone); }
 .tabs__list [role="tab"] {
-  font: inherit; font-weight: 700; font-size: 1rem; color: var(--steel); background: none; border: 0;
+  font: inherit; font-weight: 700; font-size: 1rem; color: var(--ink); background: none; border: 0;
   min-height: 48px; padding: 10px 14px; cursor: pointer; position: relative; margin-bottom: -2px;
   border-bottom: 3px solid transparent; transition: color .15s var(--ease), border-color .15s var(--ease);
 }
@@ -471,7 +474,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   .step:last-child::after { display: none; }
 }
 .step h3 { font-size: var(--step-1); font-weight: 750; }
-.step p { margin-top: 8px; color: var(--steel); font-size: 1rem; }
+.step p { margin-top: 8px; color: var(--ink); font-size: 1rem; }
 
 /* Do / don't */
 .do-dont { display: grid; gap: var(--space-5); }
@@ -498,7 +501,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .proof__item { background: var(--white); padding: var(--space-4); border-radius: var(--radius-lg); display: grid; align-content: start; gap: 10px; }
 .proof__figure { font-size: var(--step-4); line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
 .proof__item h3 { font-size: var(--step-1); }
-.proof__item p:last-child { color: var(--steel); }
+.proof__item p:last-child { color: var(--ink); }
 .proof__item--accent { background: var(--navy); color: var(--white); }
 .proof__item--accent .proof__figure { color: var(--white); }
 .proof__item--accent p:last-child { color: var(--on-navy-muted); }
@@ -575,7 +578,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .legal { padding-block: var(--space-6); }
 .legal .container { max-width: 760px; }
 .legal h1 { font-size: var(--step-3); font-variation-settings: "wdth" var(--wide); font-weight: 850; line-height: 1.05; }
-.legal__meta { margin-top: var(--space-2); color: var(--steel); }
+.legal__meta { margin-top: var(--space-2); color: var(--ink); }
 .legal h2 { font-size: var(--step-1); margin-top: var(--space-5); margin-bottom: var(--space-2); }
 .legal p, .legal li { max-width: 68ch; }
 .legal p + p { margin-top: var(--space-2); }
@@ -616,6 +619,8 @@ h1, h2, h3, .hero__title, .h2, .feature-card__title, .proof__figure, .vhero__bol
   font-family: var(--font-display); font-variation-settings: normal; letter-spacing: 0.015em;
   text-transform: uppercase;
 }
+/* headings in Convoy blue (zero specificity, so any explicit colour still wins) */
+:where(h1, h2, h3, .hero__title, .h2, .feature-card__title, .proof__figure, .vhero__bold, .vhero__statement, .route__label strong, .contact__direct, .site-footer__tagline, .notfound__code) { color: var(--heading); }
 .vhero__title { font-size: clamp(3rem, 1rem + 6.4vw, 6.5rem); }
 /* The narrow headline no longer sets the intro's width; give the intro its own measure */
 .vhero__lead { width: auto; min-width: 0; max-width: 38em; }
@@ -629,3 +634,5 @@ h1, h2, h3, .hero__title, .h2, .feature-card__title, .proof__figure, .vhero__bol
 .route__label strong { font-size: 1.2rem; }
 @media (max-width: 520px) { .route__label strong { font-size: 1.05rem; } }
 .btn { font-size: 1.125rem; letter-spacing: 0.02em; }
+/* on dark blocks the headings take the block's own text colour */
+.vhero__stage, .feature-card, .section--navy, .proof__item--accent, .site-footer, .skip-link { --heading: currentColor; }
