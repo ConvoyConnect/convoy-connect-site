@@ -105,7 +105,8 @@ var NL = {
     'footer.nl': 'Nederland',
     'footer.privacy': 'Privacyverklaring',
     'footer.kvk': 'KvK-nummer: volgt',
-    'footer.anbi': 'ANBI-status: volgt'
+    'footer.anbi': 'ANBI-status: volgt',
+    'footer.iban': 'Rekeningnummer: volgt'
   };
 var FR = {
     'skip': 'Aller au contenu',
@@ -212,6 +213,7 @@ var FR = {
     'footer.nl': 'Pays-Bas',
     'footer.privacy': 'Déclaration de confidentialité',
     'footer.kvk': 'Numéro KvK (Chambre de commerce) : à venir',
-    'footer.anbi': 'Statut ANBI : à venir'
+    'footer.anbi': 'Statut ANBI : à venir',
+    'footer.iban': 'Numéro de compte : à venir'
   };
 module.exports = { nl: NL, fr: FR };
