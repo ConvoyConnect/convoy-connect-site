@@ -120,6 +120,7 @@
   --navy-2: #1C4167;
   --ink: #000000;          /* all running text on white: pure black */
   --heading: var(--navy);  /* headings stay Convoy blue; dark blocks switch this to their own colour */
+  --subheading: var(--ink);  /* subheadings (h3, route labels) are black; dark blocks switch this too */
   --fog: #EEF1F4;          /* cool section background */
   --line: #D5DBE3;
   --white: #FFFFFF;
@@ -367,7 +368,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .route__node--b .route__halo { color: var(--red); opacity: .35; transition: opacity .3s var(--ease), transform .3s var(--ease); }
 .route__label { position: absolute; display: grid; gap: 2px; max-width: 220px; font-size: var(--step--1); line-height: 1.35; color: var(--ink); }
 .route__label strong {
-  color: var(--navy); font-size: 1.05rem; font-variation-settings: "wdth" var(--wide); font-weight: 800;
+  color: var(--ink); font-size: 1.05rem; font-variation-settings: "wdth" var(--wide); font-weight: 800;
 }
 .route__label--a { left: 28%; top: 7%; }
 .route__label--mid { right: 31%; top: 48%; text-align: left; max-width: 170px; }
@@ -637,6 +638,7 @@ h1, h2, h3, .hero__title, .h2, .feature-card__title, .proof__figure, .vhero__bol
 }
 /* headings in Convoy blue (zero specificity, so any explicit colour still wins) */
 :where(h1, h2, h3, .hero__title, .h2, .feature-card__title, .proof__figure, .vhero__bold, .vhero__statement, .route__label strong, .contact__direct, .site-footer__tagline, .notfound__code) { color: var(--heading); }
+:where(h3, .route__label strong) { color: var(--subheading); }
 .vhero__title { font-size: clamp(3rem, 1rem + 6.4vw, 6.5rem); }
 /* The narrow headline no longer sets the intro's width; give the intro its own measure */
 .vhero__lead { width: auto; min-width: 0; max-width: 38em; }
@@ -651,4 +653,4 @@ h1, h2, h3, .hero__title, .h2, .feature-card__title, .proof__figure, .vhero__bol
 @media (max-width: 520px) { .route__label strong { font-size: 1.05rem; } }
 .btn { font-size: 1.125rem; letter-spacing: 0.02em; }
 /* on dark blocks the headings take the block's own text colour */
-.vhero__stage, .feature-card, .section--navy, .proof__item--accent, .site-footer, .skip-link { --heading: currentColor; }
+.vhero__stage, .feature-card, .section--navy, .proof__item--accent, .site-footer, .skip-link { --heading: currentColor; --subheading: currentColor; }
