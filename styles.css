@@ -362,7 +362,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 }
 .route__paint path { fill: var(--red); }
 .route__node circle { fill: var(--navy); }
-.route__node circle.route__bg { fill: var(--white); stroke: none; }   /* covers the line behind the logo C and the cross */
+.route__node--b circle:first-child { fill: var(--red); }
 .route__halo { fill: none !important; stroke: currentColor; stroke-width: 2; color: var(--navy); opacity: .2; }
 .route__node--b .route__halo { color: var(--red); opacity: .35; transition: opacity .3s var(--ease), transform .3s var(--ease); }
 .route__label { position: absolute; display: grid; gap: 2px; max-width: 220px; font-size: var(--step--1); line-height: 1.35; color: var(--ink); }
