@@ -247,7 +247,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
 .site-header__inner { display: flex; align-items: center; gap: var(--space-3); height: var(--header-h-top); transition: height .25s var(--ease); }
 .brand img { height: 50px; width: auto; transition: height .25s var(--ease); }
 .brand { transition: scale .35s cubic-bezier(0.19, 1, 0.55, 1); }
-.brand:hover, .brand:focus-visible { scale: 1.1; }
+.brand:hover, .brand:focus-visible { scale: 1.08; }
 @media (prefers-reduced-motion: reduce) { .brand { transition: none; } }
 .site-header.is-scrolled .site-header__inner { height: var(--header-h); }
 .site-header.is-scrolled .brand img { height: 40px; }
