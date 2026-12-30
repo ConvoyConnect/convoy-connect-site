@@ -371,7 +371,8 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   color: var(--navy); font-size: 1.05rem; font-variation-settings: "wdth" var(--wide); font-weight: 800;
 }
 .route__label--a { left: 28%; top: 7%; }
-.route__label--mid { right: 31%; top: 45%; text-align: left; max-width: 170px; }
+.route__label--mid { right: 31%; top: 48%; text-align: left; max-width: 170px; }
+.route__label--mid strong { white-space: nowrap; }
 .route__label--b { right: 37%; bottom: 2%; }
 /* on laptops and larger, Nederland sits a little higher and close to point A */
 @media (min-width: 1024px) { .route__label--a { left: 36%; top: 3%; } }
@@ -604,7 +605,7 @@ body:has(> #top) { padding-top: var(--header-h-top); }
   .route__label strong { font-size: 0.95rem; }
   .route__label--a { left: 32%; top: 1%; }
   /* Keep the middle label in the free space left of the curve (it swings left below the middle node) */
-  .route__label--mid { top: 43%; right: 33%; max-width: 180px; }
+  .route__label--mid { top: 46%; right: 33%; max-width: 180px; }
   /* on phones the bottom label hugs its text width, so it sits as close to point B as the other labels sit to their points */
   .route__label--b { right: 39%; bottom: -3%; width: max-content; max-width: 190px; }
   .hero__actions .btn { width: 100%; }
