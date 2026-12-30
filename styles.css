@@ -645,7 +645,7 @@ h1, h2, h3, .hero__title, .h2, .feature-card__title, .proof__figure, .vhero__bol
 .hero__title, .h2, .legal h1 { font-size: calc(var(--step-3) * 1.18); }
 /* PRIVACYVERKLARING is one long word: keep it on screen on the smallest phones (320px, 280px folded) */
 .legal h1 { font-size: min(calc(var(--step-3) * 1.18), calc((100vw - 40px) / 8.4)); overflow-wrap: break-word; }
-.vhero__statement { font-size: calc(var(--step-3) * 1.12); }
+.vhero__statement { font-size: var(--step-3); }
 .feature-card__title, .panel h3, .site-footer__tagline, .contact__direct { font-size: calc(var(--step-2) * 1.15); }
 .step h3, .proof__item h3 { font-size: calc(var(--step-1) * 1.15); }
 .proof__figure { font-size: calc(var(--step-4) * 1.15); }
